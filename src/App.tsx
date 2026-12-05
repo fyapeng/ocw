@@ -75,7 +75,7 @@ export function App() {
     } else if (validOverview || validReader) {
       document.title = `${activeCourseTitle} · 申椿学堂`;
     } else {
-      document.title = '申椿学堂 · 经济学开放课程平台';
+      document.title = '申椿学堂 · Sencium Open Courseware';
     }
   }, [validReader, validOverview, activeCourseTitle, chapterMeta.title]);
 
@@ -162,12 +162,13 @@ export function App() {
 
       <footer className="border-t border-[var(--ocw-border)] bg-[var(--ocw-surface)]/45 py-8 text-xs text-[var(--ocw-muted)]">
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="font-editorial text-sm font-semibold text-[var(--ocw-ink)]">
               申椿学堂
             </span>
-            <span>·</span>
-            <span>面向青年学者的经济学开放课程</span>
+            <span className="font-display-en text-sm italic text-[var(--ocw-muted)]">
+              Sencium Open Courseware
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <a href="https://sencium.org/" className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]">

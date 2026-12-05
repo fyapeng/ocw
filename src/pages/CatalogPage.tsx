@@ -18,30 +18,25 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
   return (
     <main className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 sm:py-20">
       {/* Editorial Hero */}
-      <section className="max-w-3xl border-b border-[var(--ocw-border)] pb-14">
+      <section className="max-w-3xl border-b border-[var(--ocw-border)] pb-12">
         <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ocw-ink)] sm:text-5xl">
           申椿学堂
         </h1>
-        <p className="mt-5 text-[1.08rem] leading-[1.85] text-[var(--ocw-ink-soft)]">
-          面向青年研究者与高年级研究生的经济学开放课程平台。每门课程以完整教材文本为主干，提供严密的数学推导、跨章节命题索引与可复现计算程序。
+        <p className="mt-2 font-display-en text-xl italic text-[var(--ocw-muted)] sm:text-2xl">
+          Sencium Open Courseware
+        </p>
+        <p className="mt-5 text-[1.05rem] leading-[1.85] text-[var(--ocw-ink-soft)]">
+          整理并公开部分经济学课程讲义、读书笔记与配套代码，供日常自学与交流参考。
         </p>
       </section>
 
-      {/* Flagship 1: Structural Estimation */}
+      {/* Course 1: Structural Estimation */}
       <section className="border-b border-[var(--ocw-border)] py-14" aria-labelledby="se-course-title">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">
           <div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ocw-muted)]">
-              <span className="rounded bg-[var(--ocw-slate)] px-2 py-0.5 font-medium text-white">
-                完整开放课程
-              </span>
-              <span>第三版 {seManifest?.version || 'v3.0.2'}</span>
-              <span>两册五部分 · 27 章 · 4 篇附录</span>
-            </div>
-
             <h2
               id="se-course-title"
-              className="mt-4 font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-[2.2rem]"
+              className="font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-[2.2rem]"
             >
               结构估计导论
             </h2>
@@ -50,7 +45,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
             </p>
 
             <p className="mt-5 leading-[1.85] text-[var(--ocw-ink-soft)]">
-              系统阐述如何把经济理论写成可估计、可反事实求解的结构模型：上册讲授识别、估计、数值计算、推断与离散动态选择；下册进入产业组织、劳动与公共经济、宏观与贸易的前沿研究文献与模型设计。
+              讨论如何将经济理论转化为可估计、可做反事实分析的实证模型。前半部分介绍识别、估计、数值计算、统计推断与离散动态选择；后半部分结合产业组织、劳动、公共经济以及宏观与贸易文献展开具体应用。
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -60,14 +55,14 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 className="inline-flex items-center gap-2 rounded-md bg-[var(--ocw-slate)] px-5 py-2.5 text-sm font-medium text-white no-underline hover:opacity-90"
               >
                 <BookOpen className="h-4 w-4" />
-                <span>开始阅读第 1 章</span>
+                <span>开始阅读</span>
               </a>
               <a
                 href="/courses/structural-estimation"
                 onClick={(e) => handleLink(e, '/courses/structural-estimation')}
                 className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ocw-border-strong)] bg-[var(--ocw-surface-raised)] px-4 py-2.5 text-sm font-medium text-[var(--ocw-ink)] no-underline hover:bg-[var(--ocw-surface)]"
               >
-                <span>课程大纲与选读路线</span>
+                <span>课程目录</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
               {seManifest?.textbookPdfUrl && (
@@ -78,7 +73,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[var(--ocw-teal)] no-underline hover:underline"
                 >
                   <FileDown className="h-4 w-4" />
-                  <span>全书 PDF</span>
+                  <span>PDF 讲义</span>
                 </a>
               )}
               {seManifest?.codeZipUrl && (
@@ -89,22 +84,22 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)] hover:underline"
                 >
                   <Code2 className="h-4 w-4" />
-                  <span>配套程序包</span>
+                  <span>配套代码</span>
                 </a>
               )}
             </div>
           </div>
 
           <div className="rounded-lg border border-[var(--ocw-border)] bg-[var(--ocw-surface)]/55 p-6">
-            <h3 className="m-0 text-sm font-semibold text-[var(--ocw-slate)]">全书编排与直达入口</h3>
+            <h3 className="m-0 text-sm font-semibold text-[var(--ocw-slate)]">目录概览</h3>
             <ul className="m-0 mt-4 list-none space-y-3 p-0 text-sm">
               {[
-                { label: '第一部分 · 概念框架', range: '第 1–6 章', to: '/courses/structural-estimation/ch01' },
-                { label: '第二部分 · 选择理论', range: '第 7–11 章', to: '/courses/structural-estimation/ch07' },
-                { label: '第三部分 · 产业组织', range: '第 12–16 章', to: '/courses/structural-estimation/ch12' },
-                { label: '第四部分 · 劳动与公共经济', range: '第 17–24 章', to: '/courses/structural-estimation/ch17' },
-                { label: '第五部分 · 宏观与贸易', range: '第 25–27 章', to: '/courses/structural-estimation/ch25' },
-                { label: '数学、编程、复现与领域路线', range: '附录 A–D', to: '/courses/structural-estimation/app-a' },
+                { label: '概念框架', note: '识别、估计、计算与推断', to: '/courses/structural-estimation/ch01' },
+                { label: '选择理论', note: '离散选择、自选择与动态规划', to: '/courses/structural-estimation/ch07' },
+                { label: '产业组织', note: '需求、定价、拍卖与动态博弈', to: '/courses/structural-estimation/ch12' },
+                { label: '劳动与公共经济', note: '人力资本、搜寻、税收与医疗', to: '/courses/structural-estimation/ch17' },
+                { label: '宏观与贸易', note: '动态一般均衡、异质主体与贸易', to: '/courses/structural-estimation/ch25' },
+                { label: '附录', note: '数学预备、编程与阅读路线', to: '/courses/structural-estimation/app-a' },
               ].map((row) => (
                 <li key={row.label} className="border-b border-[var(--ocw-border)] pb-2.5 last:border-b-0 last:pb-0">
                   <a
@@ -115,8 +110,8 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                     <span className="font-medium text-[var(--ocw-ink)] group-hover:text-[var(--ocw-teal)]">
                       {row.label}
                     </span>
-                    <span className="shrink-0 font-mono-tab text-xs text-[var(--ocw-muted)]">
-                      {row.range}
+                    <span className="shrink-0 text-xs text-[var(--ocw-muted)]">
+                      {row.note}
                     </span>
                   </a>
                 </li>
@@ -126,21 +121,13 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
         </div>
       </section>
 
-      {/* Flagship 2: Optimal Transport Theory */}
+      {/* Course 2: Optimal Transport Theory */}
       <section className="border-b border-[var(--ocw-border)] py-14" aria-labelledby="ot-course-title">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">
           <div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ocw-muted)]">
-              <span className="rounded bg-[var(--ocw-teal)] px-2 py-0.5 font-medium text-white">
-                完整开放课程
-              </span>
-              <span>{otManifest?.version || 'v2.1'}</span>
-              <span>三卷 25 章 · 5 篇附录 · 683 道精解习题</span>
-            </div>
-
             <h2
               id="ot-course-title"
-              className="mt-4 font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-[2.2rem]"
+              className="font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-[2.2rem]"
             >
               最优运输理论
             </h2>
@@ -149,7 +136,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
             </p>
 
             <p className="mt-5 leading-[1.85] text-[var(--ocw-ink-soft)]">
-              从有限运输表、Kantorovich 对偶、Brenier 理论与 Wasserstein 几何出发，经由微观资源配置、双边匹配、享乐市场与多维筛选，延伸至统计多维秩、逆最优运输估计、分布宏观、空间均衡与模型无关金融，配套完整习题解答与 Python 数值证书。
+              从有限线性规划、Kantorovich 对偶、Brenier 映射与 Wasserstein 几何出发，连接双边匹配、享乐均衡、多维筛选等微观理论，以及向量分位数、逆最优运输、分布宏观与空间均衡等应用主题，附课后练习与 Python 算例。
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -159,14 +146,14 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 className="inline-flex items-center gap-2 rounded-md bg-[var(--ocw-teal)] px-5 py-2.5 text-sm font-medium text-white no-underline hover:opacity-90"
               >
                 <BookOpen className="h-4 w-4" />
-                <span>开始阅读第 1 章</span>
+                <span>开始阅读</span>
               </a>
               <a
                 href="/courses/optimal-transport"
                 onClick={(e) => handleLink(e, '/courses/optimal-transport')}
                 className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ocw-border-strong)] bg-[var(--ocw-surface-raised)] px-4 py-2.5 text-sm font-medium text-[var(--ocw-ink)] no-underline hover:bg-[var(--ocw-surface)]"
               >
-                <span>三卷大纲与选读路线</span>
+                <span>课程目录</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
               {otManifest?.textbookPdfUrl && (
@@ -177,7 +164,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[var(--ocw-teal)] no-underline hover:underline"
                 >
                   <FileDown className="h-4 w-4" />
-                  <span>电子合订 PDF</span>
+                  <span>PDF 讲义</span>
                 </a>
               )}
               {otManifest?.codeZipUrl && (
@@ -188,21 +175,21 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)] hover:underline"
                 >
                   <Code2 className="h-4 w-4" />
-                  <span>数值证书代码包</span>
+                  <span>配套代码</span>
                 </a>
               )}
             </div>
           </div>
 
           <div className="rounded-lg border border-[var(--ocw-border)] bg-[var(--ocw-surface)]/55 p-6">
-            <h3 className="m-0 text-sm font-semibold text-[var(--ocw-teal)]">三卷与附录结构</h3>
+            <h3 className="m-0 text-sm font-semibold text-[var(--ocw-teal)]">目录概览</h3>
             <ul className="m-0 mt-4 list-none space-y-3 p-0 text-sm">
               {[
-                { label: '全书序言 · 记号约定与路线', range: '序言', to: '/courses/optimal-transport/preface' },
-                { label: '第一卷 · 数理基础', range: '第 1–9 章', to: '/courses/optimal-transport/ch01' },
-                { label: '第二卷 · 微观经济基础', range: '第 10–17 章', to: '/courses/optimal-transport/ch10' },
-                { label: '第三卷 · 经济学应用', range: '第 18–25 章', to: '/courses/optimal-transport/ch18' },
-                { label: '凸几何、紧性、核与随机分析', range: '附录 A–E', to: '/courses/optimal-transport/app-a' },
+                { label: '序言', note: '问题脉络与记号约定', to: '/courses/optimal-transport/preface' },
+                { label: '数理基础', note: '对偶、Brenier 映射、梯度流与算法', to: '/courses/optimal-transport/ch01' },
+                { label: '微观经济基础', note: '配置、匹配、享乐均衡与机制设计', to: '/courses/optimal-transport/ch10' },
+                { label: '经济学应用', note: '统计运输、逆问题、宏观、空间与金融', to: '/courses/optimal-transport/ch18' },
+                { label: '附录', note: '凸分析、紧性、核与随机分析', to: '/courses/optimal-transport/app-a' },
               ].map((row) => (
                 <li key={row.label} className="border-b border-[var(--ocw-border)] pb-2.5 last:border-b-0 last:pb-0">
                   <a
@@ -213,8 +200,8 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                     <span className="font-medium text-[var(--ocw-ink)] group-hover:text-[var(--ocw-teal)]">
                       {row.label}
                     </span>
-                    <span className="shrink-0 font-mono-tab text-xs text-[var(--ocw-muted)]">
-                      {row.range}
+                    <span className="shrink-0 text-xs text-[var(--ocw-muted)]">
+                      {row.note}
                     </span>
                   </a>
                 </li>
@@ -227,7 +214,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
       {/* Companion Topic */}
       <section className="pt-14" aria-labelledby="other-courses-title">
         <h2 id="other-courses-title" className="text-lg font-semibold text-[var(--ocw-ink)]">
-          专题讲义与研究观察
+          相关阅读笔记
         </h2>
 
         <div className="mt-6 grid gap-8 md:grid-cols-2">
@@ -239,7 +226,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
               Topics in Health Economics
             </p>
             <p className="mt-3 text-sm leading-[1.8] text-[var(--ocw-ink-soft)]">
-              以健康人力资本、医疗保险道德风险与逆向选择、医院市场结构与供给激励为主线，衔接微观实证设计与长期健康福利评价。
+              围绕健康需求、医疗保险契约选择、医院竞争与医疗供给激励整理的专题阅读笔记。
             </p>
             <div className="mt-5">
               <a
@@ -248,7 +235,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ocw-teal)] no-underline hover:underline"
               >
-                <span>前往健康经济学专题观察</span>
+                <span>查看笔记</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -262,7 +249,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
               Understanding Modern Economics
             </p>
             <p className="mt-3 text-sm leading-[1.8] text-[var(--ocw-ink-soft)]">
-              围绕现代经济学经典文献原典与理论思想演进，梳理一般均衡、契约制度、增长与微观方法论的共同基础。
+              结合现代经济学经典文献原典，梳理一般均衡、契约制度、增长与实证方法的发展脉络。
             </p>
             <div className="mt-5">
               <a
@@ -271,7 +258,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ocw-teal)] no-underline hover:underline"
               >
-                <span>前往理解现代经济学</span>
+                <span>查看笔记</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </div>

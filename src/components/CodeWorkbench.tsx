@@ -11,7 +11,7 @@ interface CodeWorkbenchProps {
 export function CodeWorkbench({ python, julia = [], certificates = [] }: CodeWorkbenchProps) {
   const hasPy = python.length > 0;
   const secondaryFiles = julia.length > 0 ? julia : certificates;
-  const secondaryLabel = julia.length > 0 ? 'Julia' : '数值证书与输出';
+  const secondaryLabel = julia.length > 0 ? 'Julia' : '运行输出';
   const hasSec = secondaryFiles.length > 0;
 
   const [tab, setTab] = useState<'primary' | 'secondary'>(hasPy ? 'primary' : 'secondary');
@@ -55,7 +55,7 @@ export function CodeWorkbench({ python, julia = [], certificates = [] }: CodeWor
   return (
     <section className="mt-10 overflow-hidden rounded-lg border border-[var(--ocw-border)] bg-[var(--ocw-surface-raised)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ocw-border)] bg-[var(--ocw-surface)]/70 px-4 py-2">
-        <div role="tablist" aria-label="配套实现与证书切换" className="flex items-center gap-1">
+        <div role="tablist" aria-label="配套代码切换" className="flex items-center gap-1">
           {hasPy && (
             <button
               type="button"

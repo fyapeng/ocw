@@ -1109,14 +1109,14 @@ def preprocess_doc(
             {
                 "id": "code",
                 "number": "",
-                "title": "数值证书",
+                "title": "配套代码",
                 "isAdvanced": False,
                 "kind": "code",
                 "subsections": [],
             }
         )
         rewritten_chunks.append(
-            "\n\n@@OCW_UNIT:code@@\n\n本章提供用于验证命题、算法残差与均衡条件的配套 Python 求解器及数值证书输出记录。切换下方标签页可对比源码与完整运行结果。\n\n"
+            "\n\n@@OCW_UNIT:code@@\n\n本章附配套 Python 计算脚本与运行输出，可在下方切换查看代码与结果。\n\n"
         )
 
     return {

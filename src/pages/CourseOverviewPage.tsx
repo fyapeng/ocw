@@ -59,16 +59,14 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
     <main className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8 sm:py-16">
       {/* Header block */}
       <section className="border-b border-[var(--ocw-border)] pb-10">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ocw-muted)]">
+        <div>
           <a
             href="/"
             onClick={(e) => handleLink(e, '/')}
-            className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
+            className="text-xs text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
           >
-            申椿学堂
+            ← 返回申椿学堂
           </a>
-          <span>/</span>
-          <span>{manifest.version}</span>
         </div>
 
         <h1 className="mt-3 font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-4xl">
@@ -80,8 +78,8 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
 
         <p className="mt-4 max-w-3xl leading-[1.8] text-[var(--ocw-ink-soft)]">
           {isOT
-            ? '全书分为第一卷数理基础（第 1–9 章）、第二卷微观经济基础（第 10–17 章）、第三卷经济学应用（第 18–25 章）及五篇技术附录。每章均包含完整正文、配套精解习题以及可独立核验的 Python 数值证书。'
-            : '全书分为上册方法基础（第一、二部分，第 1–11 章）与下册领域专题（第三至五部分，第 12–27 章），并附四篇工具与阅读路线附录。正文所有方程、命题与图表均支持跨章悬停预览，章末程序提供 Python 与 Julia 双语言对照实现。'}
+            ? '按数理基础、微观经济基础与经济学应用三部分编排，各章附课后练习参考解答与 Python 计算示例。'
+            : '按方法基础与领域专题两部分编排，讨论结构模型的识别、估计、数值求解与实证应用，各章附 Python 与 Julia 示例代码。'}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -91,14 +89,14 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
             className="inline-flex items-center gap-2 rounded-md bg-[var(--ocw-slate)] px-4 py-2 text-sm font-medium text-white no-underline hover:opacity-90"
           >
             <BookOpen className="h-4 w-4" />
-            <span>从{isOT ? '序言' : '前言'}开始</span>
+            <span>阅读{isOT ? '序言' : '前言'}</span>
           </a>
           <a
             href={`/courses/${courseId}/ch01`}
             onClick={(e) => handleLink(e, `/courses/${courseId}/ch01`)}
             className="inline-flex items-center gap-2 rounded-md border border-[var(--ocw-border-strong)] bg-[var(--ocw-surface-raised)] px-4 py-2 text-sm font-medium text-[var(--ocw-ink)] no-underline hover:bg-[var(--ocw-surface)]"
           >
-            <span>进入第 1 章</span>
+            <span>开始阅读正文</span>
           </a>
           <a
             href={manifest.textbookPdfUrl}
@@ -107,7 +105,7 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
             className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ocw-border)] px-3.5 py-2 text-sm text-[var(--ocw-ink-soft)] no-underline hover:bg-[var(--ocw-surface)]"
           >
             <FileDown className="h-4 w-4 text-[var(--ocw-teal)]" />
-            <span>{isOT ? '下载电子合订 PDF' : '下载全书 PDF'}</span>
+            <span>下载 PDF</span>
           </a>
           <a
             href={manifest.codeZipUrl}
@@ -116,7 +114,7 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
             className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ocw-border)] px-3.5 py-2 text-sm text-[var(--ocw-ink-soft)] no-underline hover:bg-[var(--ocw-surface)]"
           >
             <Code2 className="h-4 w-4 text-[var(--ocw-ochre)]" />
-            <span>配套代码归档 ({manifest.codeVersion})</span>
+            <span>下载配套代码</span>
           </a>
         </div>
       </section>
@@ -164,7 +162,9 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
                 <h2 className="m-0 font-editorial text-xl font-semibold text-[var(--ocw-slate)]">
                   {part.title}
                 </h2>
-                <span className="text-xs text-[var(--ocw-muted)]">{part.volume}</span>
+                <span className="text-xs text-[var(--ocw-muted)]">
+                  {part.volume.replace(/\s*·\s*第.*$/, '')}
+                </span>
               </div>
 
               <div className="divide-y divide-[var(--ocw-border)]">
@@ -197,7 +197,7 @@ export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageP
                               已读 {completedUnits}/{ch.units.length} 节
                             </span>
                           )}
-                          {ch.hasLabs && <span>{isOT ? 'Python / 证书' : 'Python / Julia'}</span>}
+                          {ch.hasLabs && <span>{isOT ? 'Python' : 'Python / Julia'}</span>}
                           <a
                             href={ch.pdfUrl}
                             target="_blank"
