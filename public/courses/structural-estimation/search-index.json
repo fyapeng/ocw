@@ -1941,21 +1941,21 @@
   {
     "kind": "section",
     "badge": "24.1",
-    "title": "保险市场中的逆向选择",
+    "title": "保险市场中的逆向选择与充分统计量曲线",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-01"
   },
   {
     "kind": "section",
     "badge": "24.2",
-    "title": "道德风险与医疗利用",
+    "title": "道德风险、反应异质性与行为风险",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-02"
   },
   {
     "kind": "section",
     "badge": "24.3",
-    "title": "计划选择、惯性与选择摩擦",
+    "title": "多计划竞争、选择摩擦与风险调整监管",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-03"
   },
@@ -1976,21 +1976,21 @@
   {
     "kind": "section",
     "badge": "24.6",
-    "title": "长期护理与护理院市场",
+    "title": "长期护理保险挤出与护理院容量均衡",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-06"
   },
   {
     "kind": "section",
     "badge": "24.7",
-    "title": "医疗服务供给",
+    "title": "医疗服务供给、医院议价与保险网络",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-07"
   },
   {
     "kind": "section",
     "badge": "24.8",
-    "title": "医生决策与支付制度",
+    "title": "医生代理、支付激励与临床诊断技能",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-08"
   },
@@ -2359,6 +2359,13 @@
     "href": "/courses/structural-estimation/app-b/sec-04"
   },
   {
+    "kind": "section",
+    "badge": "B.5",
+    "title": "约束优化、重参数化与数值诊断",
+    "chapterTitle": "附录 B  Python与Julia入门",
+    "href": "/courses/structural-estimation/app-b/sec-05"
+  },
+  {
     "kind": "chapter",
     "badge": "附录 C",
     "title": "复现项目指南",
@@ -2387,6 +2394,13 @@
     "href": "/courses/structural-estimation/app-c/sec-03"
   },
   {
+    "kind": "section",
+    "badge": "C.4",
+    "title": "数值回归测试模板",
+    "chapterTitle": "附录 C  复现项目指南",
+    "href": "/courses/structural-estimation/app-c/sec-04"
+  },
+  {
     "kind": "chapter",
     "badge": "附录 D",
     "title": "领域阅读路线",
@@ -2396,16 +2410,23 @@
   {
     "kind": "section",
     "badge": "D.1",
-    "title": "各领域的章节路线",
+    "title": "不同研究背景的前置准备与入门路线",
     "chapterTitle": "附录 D  领域阅读路线",
     "href": "/courses/structural-estimation/app-d/sec-01"
   },
   {
     "kind": "section",
     "badge": "D.2",
-    "title": "不设专章的领域",
+    "title": "各领域的章节路线",
     "chapterTitle": "附录 D  领域阅读路线",
     "href": "/courses/structural-estimation/app-d/sec-02"
+  },
+  {
+    "kind": "section",
+    "badge": "D.3",
+    "title": "不设专章的领域",
+    "chapterTitle": "附录 D  领域阅读路线",
+    "href": "/courses/structural-estimation/app-d/sec-03"
   },
   {
     "kind": "theorem",
@@ -7268,7 +7289,7 @@
   {
     "kind": "theorem",
     "badge": "命题 24.1",
-    "title": "选择的方向和保险不足",
+    "title": "选择的方向与配置扭曲",
     "chapterTitle": "第 24 章  健康与医疗",
     "href": "/courses/structural-estimation/ch24/sec-01#env-ch24-1"
   },

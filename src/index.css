@@ -383,53 +383,83 @@ h3.ocw-subsection:hover .ocw-anchor-link,
   scroll-margin-top: 5.5rem;
 }
 
+.ocw-table-figure.ocw-table-inline {
+  margin: 1.45rem 0;
+}
+
 .ocw-table-wrap {
   overflow-x: auto;
   max-inline-size: 100%;
-  border: 1px solid var(--ocw-border);
-  border-radius: 6px;
+  border-top: 2px solid var(--ocw-slate);
+  border-bottom: 2px solid var(--ocw-slate);
   background: #ffffff;
 }
 
-.ocw-table-wrap table {
+.ocw-table-wrap table,
+.ocw-prose table {
   width: 100%;
-  min-width: 540px;
   border-collapse: collapse;
   font-family: var(--font-sans-ui);
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
 }
 
-.ocw-table-wrap thead th {
-  position: sticky;
-  top: 0;
+:where(.ocw-table-wrap thead th, .ocw-prose thead th) {
+  text-align: left;
+}
+
+.ocw-table-wrap thead th,
+.ocw-prose thead th {
   background: var(--ocw-surface);
   color: var(--ocw-slate);
   font-weight: 600;
-  text-align: left;
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1.5px solid var(--ocw-border-strong);
-  white-space: nowrap;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--ocw-border-strong);
+  vertical-align: bottom;
+}
+
+.ocw-table-wrap thead tr + tr th,
+.ocw-prose thead tr + tr th {
+  border-top: 1px solid var(--ocw-border);
+}
+
+.ocw-table-wrap thead th[colspan],
+.ocw-prose thead th[colspan] {
+  text-align: center;
+  border-bottom: 1px solid var(--ocw-border-strong);
+}
+
+.ocw-th-br {
+  display: block;
 }
 
 .ocw-table-wrap tbody td,
-.ocw-table-wrap tbody th {
-  padding: 0.6rem 0.9rem;
+.ocw-table-wrap tbody th,
+.ocw-prose tbody td,
+.ocw-prose tbody th {
+  padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--ocw-border);
   vertical-align: top;
-  min-width: 7.5rem;
+}
+
+.ocw-table-wrap tbody tr:nth-child(even) td,
+.ocw-table-wrap tbody tr:nth-child(even) th {
+  background: rgba(247, 248, 250, 0.55);
 }
 
 .ocw-table-wrap tbody td:first-child,
-.ocw-table-wrap tbody th:first-child {
-  white-space: nowrap;
-  min-width: auto;
+.ocw-table-wrap tbody th:first-child,
+.ocw-prose tbody td:first-child,
+.ocw-prose tbody th:first-child {
   font-weight: 500;
   color: var(--ocw-slate);
 }
 
 .ocw-table-wrap tbody tr:last-child td,
-.ocw-table-wrap tbody tr:last-child th {
+.ocw-table-wrap tbody tr:last-child th,
+.ocw-prose tbody tr:last-child td,
+.ocw-prose tbody tr:last-child th {
   border-bottom: none;
 }
 

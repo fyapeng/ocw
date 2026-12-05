@@ -2380,21 +2380,21 @@
         {
           "id": "sec-01",
           "number": "24.1",
-          "title": "保险市场中的逆向选择",
+          "title": "保险市场中的逆向选择与充分统计量曲线",
           "isAdvanced": false,
           "kind": "section"
         },
         {
           "id": "sec-02",
           "number": "24.2",
-          "title": "道德风险与医疗利用",
+          "title": "道德风险、反应异质性与行为风险",
           "isAdvanced": false,
           "kind": "section"
         },
         {
           "id": "sec-03",
           "number": "24.3",
-          "title": "计划选择、惯性与选择摩擦",
+          "title": "多计划竞争、选择摩擦与风险调整监管",
           "isAdvanced": false,
           "kind": "section"
         },
@@ -2415,21 +2415,21 @@
         {
           "id": "sec-06",
           "number": "24.6",
-          "title": "长期护理与护理院市场",
+          "title": "长期护理保险挤出与护理院容量均衡",
           "isAdvanced": false,
           "kind": "section"
         },
         {
           "id": "sec-07",
           "number": "24.7",
-          "title": "医疗服务供给",
+          "title": "医疗服务供给、医院议价与保险网络",
           "isAdvanced": false,
           "kind": "section"
         },
         {
           "id": "sec-08",
           "number": "24.8",
-          "title": "医生决策与支付制度",
+          "title": "医生代理、支付激励与临床诊断技能",
           "isAdvanced": false,
           "kind": "section"
         },
@@ -2866,6 +2866,13 @@
           "title": "两种语言的对照",
           "isAdvanced": false,
           "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "B.5",
+          "title": "约束优化、重参数化与数值诊断",
+          "isAdvanced": false,
+          "kind": "section"
         }
       ]
     },
@@ -2908,6 +2915,13 @@
           "title": "报告规范",
           "isAdvanced": false,
           "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "C.4",
+          "title": "数值回归测试模板",
+          "isAdvanced": false,
+          "kind": "section"
         }
       ]
     },
@@ -2933,13 +2947,20 @@
         {
           "id": "sec-01",
           "number": "D.1",
-          "title": "各领域的章节路线",
+          "title": "不同研究背景的前置准备与入门路线",
           "isAdvanced": false,
           "kind": "section"
         },
         {
           "id": "sec-02",
           "number": "D.2",
+          "title": "各领域的章节路线",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "D.3",
           "title": "不设专章的领域",
           "isAdvanced": false,
           "kind": "section"

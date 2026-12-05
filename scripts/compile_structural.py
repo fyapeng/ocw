@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import fitz  # PyMuPDF
+from table_utils import normalize_tabular_blocks, postprocess_html_tables
 
 SRC_ROOT = pathlib.Path(r"e:\DATA\PROJECTS\structural-estimation-v302\v3")
 BOOK_ROOT = SRC_ROOT / "book"
@@ -863,41 +864,15 @@ def preprocess_doc(
                         "href": f"/courses/structural-estimation/{cid}/{uid}#{anchor}",
                         "previewTeX": cap,
                     }
-                # Normalize tabularx / \tabhead / \centering / caption inside tabular payload
+                # Strip any nested wrappers, caption, label inside table body; actual tabular normalization runs below
                 tab_body = inner
                 if lbl_m:
                     tab_body = re.sub(r"\\label\{[^}]+\}", "", tab_body)
                 if cap_m:
-                    # remove \caption{...} cleanly
                     cstart = cap_m.start()
                     _, cend = parse_braced_arg(tab_body, re.search(r"\\caption\s*", tab_body).end())
                     tab_body = tab_body[:cstart] + tab_body[cend:]
-                # Convert tabularx{\textwidth}{spec} -> tabular{clean_spec}
-                def normalize_tabularx(tm: re.Match[str]) -> str:
-                    pos = tm.end()
-                    _, pos2 = parse_braced_arg(tab_body, pos)  # {\textwidth}
-                    spec, pos3 = parse_braced_arg(tab_body, pos2)  # {colspec}
-                    # simplify >{...} and X and p{...}
-                    clean_spec = re.sub(r">\{[^}]*\}", "", spec)
-                    clean_spec = re.sub(r"p\{[^}]*\}", "l", clean_spec)
-                    clean_spec = clean_spec.replace("X", "l")
-                    return f"\\begin{{tabular}}{{{clean_spec}}}"
-                # Do manually for tabularx
-                while "\\begin{tabularx}" in tab_body:
-                    idx_tx = tab_body.find("\\begin{tabularx}")
-                    _, p2 = parse_braced_arg(tab_body, idx_tx + len("\\begin{tabularx}"))
-                    spec, p3 = parse_braced_arg(tab_body, p2)
-                    cs = re.sub(r">\{[^}]*\}", "", spec)
-                    cs = re.sub(r"p\{[^}]*\}", "l", cs).replace("X", "l")
-                    tab_body = tab_body[:idx_tx] + f"\\begin{{tabular}}{{{cs}}}" + tab_body[p3:]
-                tab_body = tab_body.replace("\\end{tabularx}", "\\end{tabular}")
-                # Convert \tabhead{a \\ b} -> \textbf{a b}
-                while "\\tabhead" in tab_body:
-                    idx_th = tab_body.find("\\tabhead")
-                    arg, p_end = parse_braced_arg(tab_body, idx_th + len("\\tabhead"))
-                    cleaned = re.sub(r"\s*\\\\\s*", " ", arg)
-                    tab_body = tab_body[:idx_th] + cleaned + tab_body[p_end:]
-                tab_body = tab_body.replace("\\centering", "").replace("\\small", "").replace("\\footnotesize", "")
+                tab_body = tab_body.replace("\\centering", "").replace("\\small", "").replace("\\footnotesize", "").replace("\\scriptsize", "")
 
                 key = f"{cid}_{uid}_tab_{tab_num}"
                 table_payloads[key] = {
@@ -907,7 +882,8 @@ def preprocess_doc(
                 }
                 return f"\n\n@@OCW_TAB_START:{key}@@\n\n{tab_body}\n\n@@OCW_TAB_END:{key}@@\n\n"
 
-            txt = re.sub(r"\\begin\{table\}(?:\[[^\]]*\])?(.*?)\\end\{table\}", repl_tab, txt, flags=re.S)
+            txt = re.sub(r"\\begin\{table\*?\}(?:\[[^\]]*\])?(.*?)\\end\{table\*?\}", repl_tab, txt, flags=re.S)
+            txt = normalize_tabular_blocks(txt, cid, uid, wrap_bare=True)
             return txt
 
         unit_tex = rewrite_figures_and_tables(unit_tex)
@@ -1184,6 +1160,8 @@ def postprocess_pandoc_html(
             h,
         )
         h = re.sub(t_end, "</div></figure>", h)
+
+    h = postprocess_html_tables(h)
 
     # 5. Replace @@OCW_ENV_START:key@@ ... @@OCW_ENV_END:key@@
     for key, emeta in prep["env_payloads"].items():

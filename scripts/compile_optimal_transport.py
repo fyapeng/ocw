@@ -18,6 +18,7 @@ import tempfile
 from typing import Any
 
 import fitz  # PyMuPDF
+from table_utils import normalize_tabular_blocks, postprocess_html_tables
 
 SRC_ROOT = pathlib.Path(r"e:\DATA\PROJECTS\optimal-transport-notes")
 CODE_ROOT = SRC_ROOT / "code"
@@ -689,6 +690,7 @@ def rewrite_tables_and_figures(
         replacement = f"\n\n@@OCW_TAB_START:{key}@@\n\n{tabular_tex}\n\n@@OCW_TAB_END:{key}@@\n\n"
         txt = txt[:idx] + replacement + txt[after_end:]
 
+    txt = normalize_tabular_blocks(txt, cid, uid, wrap_bare=True)
     return txt
 
 
@@ -1189,6 +1191,8 @@ def postprocess_pandoc_html(
             h,
         )
         h = re.sub(t_end, "</div></figure>", h)
+
+    h = postprocess_html_tables(h)
 
     for key, emeta in prep["env_payloads"].items():
         if "kind" in emeta:
