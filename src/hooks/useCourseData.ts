@@ -1,61 +1,87 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ChapterData, CourseManifest, RefEntry, SearchEntry } from '../types/ocw';
 
-const BASE_PATH = '/courses/structural-estimation';
+const COURSE_CATALOG = [
+  { id: 'structural-estimation', title: '结构估计导论' },
+  { id: 'optimal-transport', title: '最优运输理论' },
+] as const;
 
-let manifestPromise: Promise<CourseManifest> | null = null;
-let refsPromise: Promise<Record<string, RefEntry>> | null = null;
-let searchPromise: Promise<SearchEntry[]> | null = null;
+const manifestCache = new Map<string, Promise<CourseManifest>>();
+const refsCache = new Map<string, Promise<Record<string, RefEntry>>>();
+const searchCache = new Map<string, Promise<SearchEntry[]>>();
 const chapterCache = new Map<string, Promise<ChapterData>>();
+let allSearchPromise: Promise<SearchEntry[]> | null = null;
 
-export function fetchManifest(): Promise<CourseManifest> {
-  if (!manifestPromise) {
-    manifestPromise = fetch(`${BASE_PATH}/manifest.json`).then((r) => {
-      if (!r.ok) throw new Error('Failed to load course manifest');
+export function fetchManifest(courseId = 'structural-estimation'): Promise<CourseManifest> {
+  if (!manifestCache.has(courseId)) {
+    const p = fetch(`/courses/${courseId}/manifest.json`).then((r) => {
+      if (!r.ok) throw new Error(`Failed to load ${courseId} manifest`);
       return r.json();
     });
+    manifestCache.set(courseId, p);
   }
-  return manifestPromise;
+  return manifestCache.get(courseId)!;
 }
 
-export function fetchRefs(): Promise<Record<string, RefEntry>> {
-  if (!refsPromise) {
-    refsPromise = fetch(`${BASE_PATH}/refs.json`).then((r) => {
-      if (!r.ok) throw new Error('Failed to load cross-references');
+export function fetchRefs(courseId = 'structural-estimation'): Promise<Record<string, RefEntry>> {
+  if (!refsCache.has(courseId)) {
+    const p = fetch(`/courses/${courseId}/refs.json`).then((r) => {
+      if (!r.ok) throw new Error(`Failed to load ${courseId} cross-references`);
       return r.json();
     });
+    refsCache.set(courseId, p);
   }
-  return refsPromise;
+  return refsCache.get(courseId)!;
 }
 
-export function fetchSearchIndex(): Promise<SearchEntry[]> {
-  if (!searchPromise) {
-    searchPromise = fetch(`${BASE_PATH}/search-index.json`).then((r) => {
-      if (!r.ok) throw new Error('Failed to load search index');
+export function fetchSearchIndex(courseId: string): Promise<SearchEntry[]> {
+  if (!searchCache.has(courseId)) {
+    const p = fetch(`/courses/${courseId}/search-index.json`).then((r) => {
+      if (!r.ok) throw new Error(`Failed to load ${courseId} search index`);
       return r.json();
     });
+    searchCache.set(courseId, p);
   }
-  return searchPromise;
+  return searchCache.get(courseId)!;
 }
 
-export function fetchChapter(chapterId: string): Promise<ChapterData> {
-  if (!chapterCache.has(chapterId)) {
-    const p = fetch(`${BASE_PATH}/chapters/${chapterId}.json`).then((r) => {
+export function fetchAllSearchIndexes(): Promise<SearchEntry[]> {
+  if (!allSearchPromise) {
+    allSearchPromise = Promise.all(
+      COURSE_CATALOG.map(async ({ id, title }) => {
+        try {
+          const rows = await fetchSearchIndex(id);
+          return rows.map((row) => ({ ...row, courseTitle: title }));
+        } catch {
+          return [];
+        }
+      })
+    ).then((groups) => groups.flat());
+  }
+  return allSearchPromise;
+}
+
+export function fetchChapter(courseId: string, chapterId: string): Promise<ChapterData> {
+  const key = `${courseId}/${chapterId}`;
+  if (!chapterCache.has(key)) {
+    const p = fetch(`/courses/${courseId}/chapters/${chapterId}.json`).then((r) => {
       if (!r.ok) throw new Error(`Failed to load chapter ${chapterId}`);
       return r.json();
     });
-    chapterCache.set(chapterId, p);
+    chapterCache.set(key, p);
   }
-  return chapterCache.get(chapterId)!;
+  return chapterCache.get(key)!;
 }
 
-export function useManifest() {
+export function useManifest(courseId = 'structural-estimation') {
   const [manifest, setManifest] = useState<CourseManifest | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetchManifest()
+    setManifest(null);
+    setError(null);
+    fetchManifest(courseId)
       .then((m) => {
         if (alive) setManifest(m);
       })
@@ -65,21 +91,23 @@ export function useManifest() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [courseId]);
 
   return { manifest, error };
 }
 
 export function useProgress(courseId = 'structural-estimation') {
   const storageKey = `sencium.ocw.${courseId}.completed`;
-  const [completed, setCompleted] = useState<Record<string, boolean>>(() => {
+  const [completed, setCompleted] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
     try {
       const raw = localStorage.getItem(storageKey);
-      return raw ? JSON.parse(raw) : {};
+      setCompleted(raw ? JSON.parse(raw) : {});
     } catch {
-      return {};
+      setCompleted({});
     }
-  });
+  }, [storageKey]);
 
   const keyFor = (chapterId: string, unitId: string) => `${chapterId}/${unitId}`;
 

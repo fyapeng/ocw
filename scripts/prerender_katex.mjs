@@ -2,8 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import katex from 'katex';
 
-const COURSE_DIR = path.resolve('e:/DATA/PROJECTS/sencium/sites/ocw/public/courses/structural-estimation');
-const CHAPTERS_DIR = path.join(COURSE_DIR, 'chapters');
+const COURSES_ROOT = path.resolve('e:/DATA/PROJECTS/sencium/sites/ocw/public/courses');
+const COURSE_IDS = ['structural-estimation', 'optimal-transport'];
 
 const KATEX_MACROS = {
   '\\E': '\\mathbb{E}',
@@ -94,37 +94,48 @@ function decodeHtmlEntities(str) {
     .replace(/&#39;/g, "'");
 }
 
-function renderMathInHtml(html, errors, contextLabel) {
+function normalizeTex(inner, displayMode) {
+  let tex = decodeHtmlEntities(inner).trim();
+  if (displayMode) {
+    if (tex.startsWith('\\[') && tex.endsWith('\\]')) tex = tex.slice(2, -2).trim();
+  } else {
+    if (tex.startsWith('\\(') && tex.endsWith('\\)')) tex = tex.slice(2, -2).trim();
+  }
+  tex = tex
+    .replace(/<a\s+[^>]*class="ocw-ref"[^>]*>([^<]*)<\/a>/g, '$1')
+    .replace(/(\\begin\{array\}\{)((?:[^{}]|\{[^{}]*\})+)(\})/g, (_m, p1, spec, p3) => p1 + spec.replace(/@\{[^}]*\}/g, '') + p3)
+    .replace(/\\hspace\*?\{[^}]*\}/g, '\\;')
+    .replace(/\\vspace\*?\{[^}]*\}/g, '')
+    .replace(
+      /\\(widehat|widetilde|tilde|hat|bar|overline)\s*\\(operatorname|mathbb|mathcal|mathfrak|mathsf)\{([^}]+)\}/g,
+      '\\$1{\\$2{$3}}'
+    );
+  return tex;
+}
+
+function renderMathInHtml(html, errors, contextLabel, validateOnly = false) {
   if (!html) return html;
   return html.replace(
     /<span\s+class="math\s+(inline|display)">([\s\S]*?)<\/span>/g,
-    (_match, mode, inner) => {
+    (fullMatch, mode, inner) => {
       const displayMode = mode === 'display';
-      let tex = decodeHtmlEntities(inner).trim();
-      if (displayMode) {
-        if (tex.startsWith('\\[') && tex.endsWith('\\]')) {
-          tex = tex.slice(2, -2).trim();
-        }
-      } else {
-        if (tex.startsWith('\\(') && tex.endsWith('\\)')) {
-          tex = tex.slice(2, -2).trim();
-        }
-      }
-      // Clean LaTeX spacing macros unsupported or unnecessary inside KaTeX
-      tex = tex.replace(/\\hspace\*?\{[^}]*\}/g, '\\;');
-      tex = tex.replace(/\\(widehat|widetilde|tilde|hat|bar)\s*\\(operatorname|mathbb|mathcal|mathfrak|mathsf)\{([^}]+)\}/g, '\\$1{\\$2{$3}}');
+      const tex = normalizeTex(inner, displayMode);
       try {
         const rendered = katex.renderToString(tex, {
+          output: 'html',
           displayMode,
           throwOnError: true,
           strict: false,
           trust: true,
           macros: KATEX_MACROS,
         });
+        if (validateOnly) return fullMatch;
         return displayMode ? `<div class="ocw-math-display">${rendered}</div>` : rendered;
       } catch (err) {
         errors.push({ contextLabel, mode, tex: tex.slice(0, 140), error: err.message });
+        if (validateOnly) return fullMatch;
         return katex.renderToString(tex, {
+          output: 'html',
           displayMode,
           throwOnError: false,
           strict: false,
@@ -136,71 +147,85 @@ function renderMathInHtml(html, errors, contextLabel) {
   );
 }
 
-async function main() {
+async function processCourse(courseId) {
+  const courseDir = path.join(COURSES_ROOT, courseId);
+  const chaptersDir = path.join(courseDir, 'chapters');
   const errors = [];
   const unresolvedMarkers = [];
 
   const checkMarkers = (txt, label) => {
     const m = txt.match(/@@OCW_[A-Z0-9_:]+@@/g);
-    if (m) {
-      unresolvedMarkers.push({ label, markers: [...new Set(m)] });
-    }
+    if (m) unresolvedMarkers.push({ label, markers: [...new Set(m)] });
   };
 
-  // 1. Pre-render chapter JSONs
-  const files = (await fs.readdir(CHAPTERS_DIR)).filter((f) => f.endsWith('.json')).sort();
-  for (const f of files) {
-    const fp = path.join(CHAPTERS_DIR, f);
-    const data = JSON.parse(await fs.readFile(fp, 'utf-8'));
-    if (data.prerequisitesHtml) {
-      data.prerequisitesHtml = renderMathInHtml(data.prerequisitesHtml, errors, `${f}:prereq`);
-    }
-    if (data.readingGuideHtml) {
-      data.readingGuideHtml = renderMathInHtml(data.readingGuideHtml, errors, `${f}:guide`);
-    }
-    if (Array.isArray(data.objectives)) {
-      data.objectives = data.objectives.map((o, idx) => renderMathInHtml(o, errors, `${f}:obj${idx}`));
-    }
-    for (const unit of data.units || []) {
-      checkMarkers(unit.html || '', `${f}:${unit.id}`);
-      unit.html = renderMathInHtml(unit.html || '', errors, `${f}:${unit.id}`);
-    }
-    await fs.writeFile(fp, JSON.stringify(data, null, 2), 'utf-8');
+  let files = [];
+  try {
+    files = (await fs.readdir(chaptersDir)).filter((f) => f.endsWith('.json')).sort();
+  } catch {
+    return null;
   }
 
-  // 2. Pre-render refs.json previews
-  const refsPath = path.join(COURSE_DIR, 'refs.json');
+  let maxBytes = 0;
+  let maxFile = '';
+  let remainingRawMath = 0;
+
+  for (const f of files) {
+    const fp = path.join(chaptersDir, f);
+    const data = JSON.parse(await fs.readFile(fp, 'utf-8'));
+    if (data.prerequisitesHtml) {
+      data.prerequisitesHtml = renderMathInHtml(data.prerequisitesHtml, errors, `${courseId}/${f}:prereq`);
+    }
+    if (data.readingGuideHtml) {
+      data.readingGuideHtml = renderMathInHtml(data.readingGuideHtml, errors, `${courseId}/${f}:guide`);
+    }
+    if (Array.isArray(data.objectives)) {
+      data.objectives = data.objectives.map((o, idx) => renderMathInHtml(o, errors, `${courseId}/${f}:obj${idx}`));
+    }
+    for (const unit of data.units || []) {
+      checkMarkers(unit.html || '', `${courseId}/${f}:${unit.id}`);
+      unit.html = renderMathInHtml(unit.html || '', errors, `${courseId}/${f}:${unit.id}`);
+      const rem = (unit.html || '').match(/class="math/g);
+      if (rem) remainingRawMath += rem.length;
+    }
+    const serialized = JSON.stringify(data);
+    await fs.writeFile(fp, serialized, 'utf-8');
+    if (serialized.length > maxBytes) {
+      maxBytes = serialized.length;
+      maxFile = f;
+    }
+  }
+
+  // Validate refs.json formulas without expanding them (keeps refs.json small for Cloudflare 25 MiB limit; RefHoverCard renders on hover)
+  const refsPath = path.join(courseDir, 'refs.json');
   const refs = JSON.parse(await fs.readFile(refsPath, 'utf-8'));
   for (const [lbl, entry] of Object.entries(refs)) {
     if (entry.previewHtml) {
-      // Also strip @@OCW_REF:...@@ if nested inside theorem preview snippet
       entry.previewHtml = entry.previewHtml.replace(/@@OCW_REF:(?:ref|eqref):([^@]+)@@/g, (_m, l2) => {
         return refs[l2]?.number || l2;
       });
-      entry.previewHtml = renderMathInHtml(entry.previewHtml, errors, `ref:${lbl}`);
+      renderMathInHtml(entry.previewHtml, errors, `${courseId}/ref:${lbl}`, true);
     }
   }
-  await fs.writeFile(refsPath, JSON.stringify(refs, null, 2), 'utf-8');
-
-  console.log(`Processed ${files.length} chapter JSONs and ${Object.keys(refs).length} refs.`);
-  console.log(`KaTeX errors: ${errors.length}`);
-  if (errors.length) {
-    console.log(JSON.stringify(errors.slice(0, 20), null, 2));
+  const refsOut = JSON.stringify(refs);
+  await fs.writeFile(refsPath, refsOut, 'utf-8');
+  if (refsOut.length > maxBytes) {
+    maxBytes = refsOut.length;
+    maxFile = 'refs.json';
   }
 
-  let remainingRawMath = 0;
-  for (const f of files) {
-    const raw = await fs.readFile(path.join(CHAPTERS_DIR, f), 'utf-8');
-    const m = raw.match(/class=\\"math/g);
-    if (m) remainingRawMath += m.length;
-  }
-  const refsRaw = await fs.readFile(refsPath, 'utf-8');
-  const rm = refsRaw.match(/class=\\"math/g);
-  if (rm) remainingRawMath += rm.length;
-  console.log(`Remaining raw math spans: ${remainingRawMath}`);
-  console.log(`Unresolved @@OCW markers: ${unresolvedMarkers.length}`);
-  if (unresolvedMarkers.length) {
-    console.log(JSON.stringify(unresolvedMarkers.slice(0, 15), null, 2));
+  console.log(
+    `[${courseId}] chapters=${files.length}, refs=${Object.keys(refs).length}, ` +
+      `katexErrors=${errors.length}, rawMathInChapters=${remainingRawMath}, ` +
+      `unresolvedMarkers=${unresolvedMarkers.length}, maxFile=${maxFile} (${(maxBytes / (1024 * 1024)).toFixed(2)} MB)`
+  );
+  if (errors.length) console.log(JSON.stringify(errors.slice(0, 15), null, 2));
+  if (unresolvedMarkers.length) console.log(JSON.stringify(unresolvedMarkers.slice(0, 15), null, 2));
+  return { errors: errors.length, rawMath: remainingRawMath, maxBytes };
+}
+
+async function main() {
+  for (const cid of COURSE_IDS) {
+    await processCourse(cid);
   }
 }
 

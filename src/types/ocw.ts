@@ -41,7 +41,8 @@ export interface ChapterData {
   units: ChapterUnit[];
   labs: {
     python: LabFile[];
-    julia: LabFile[];
+    julia?: LabFile[];
+    certificates?: LabFile[];
   };
 }
 
@@ -92,10 +93,10 @@ export interface RefEntry {
   number: string;
   badge: string;
   title: string;
-  chapterId: string;
+  chapterId?: string;
   chapterTitle: string;
-  unitId: string;
-  anchorId: string;
+  unitId?: string;
+  anchorId?: string;
   href: string;
   previewHtml: string;
 }
@@ -106,5 +107,6 @@ export interface SearchEntry {
   title: string;
   chapterId?: string;
   chapterTitle?: string;
+  courseTitle?: string;
   href: string;
 }

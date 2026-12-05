@@ -5,6 +5,11 @@ import { CatalogPage } from './pages/CatalogPage';
 import { CourseOverviewPage } from './pages/CourseOverviewPage';
 import { CourseReaderPage } from './pages/CourseReaderPage';
 
+const KNOWN_COURSES: Record<string, string> = {
+  'structural-estimation': '结构估计导论',
+  'optimal-transport': '最优运输理论',
+};
+
 interface RouteState {
   pathname: string;
   hash: string;
@@ -23,7 +28,7 @@ export function App() {
   const [lectureMode, setLectureMode] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [chapterMeta, setChapterMeta] = useState<{ title: string; pdfUrl: string }>({
-    title: '结构估计导论',
+    title: '',
     pdfUrl: '',
   });
 
@@ -33,7 +38,6 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Global Ctrl+K / Cmd+K shortcut for search
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -54,23 +58,26 @@ export function App() {
     });
   }, []);
 
-  // Match route
   const readerMatch = route.pathname.match(
-    /^\/courses\/structural-estimation\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/i
+    /^\/courses\/([a-z0-9-]+)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/i
   );
-  const isOverview = route.pathname === '/courses/structural-estimation';
+  const overviewMatch = route.pathname.match(/^\/courses\/([a-z0-9-]+)$/i);
   const isCatalog = route.pathname === '/';
 
-  // Update document title dynamically
+  const activeCourseId = readerMatch?.[1] || overviewMatch?.[1] || '';
+  const activeCourseTitle = KNOWN_COURSES[activeCourseId] || '';
+  const validReader = Boolean(readerMatch && activeCourseTitle);
+  const validOverview = Boolean(overviewMatch && activeCourseTitle);
+
   useEffect(() => {
-    if (readerMatch) {
-      document.title = `${chapterMeta.title} · 申椿学堂`;
-    } else if (isOverview) {
-      document.title = '结构估计导论 · 申椿学堂';
+    if (validReader && chapterMeta.title) {
+      document.title = `${chapterMeta.title} · ${activeCourseTitle} · 申椿学堂`;
+    } else if (validOverview || validReader) {
+      document.title = `${activeCourseTitle} · 申椿学堂`;
     } else {
       document.title = '申椿学堂 · 经济学开放课程平台';
     }
-  }, [readerMatch, isOverview, chapterMeta.title]);
+  }, [validReader, validOverview, activeCourseTitle, chapterMeta.title]);
 
   const handleMetaChange = useCallback((meta: { title: string; pdfUrl: string }) => {
     setChapterMeta(meta);
@@ -82,21 +89,24 @@ export function App() {
         currentPath={route.pathname}
         onNavigate={navigate}
         onOpenSearch={() => setSearchOpen(true)}
-        inCourse={Boolean(readerMatch || isOverview)}
-        courseTitle="结构估计导论"
-        pdfUrl={readerMatch ? chapterMeta.pdfUrl : undefined}
+        courseId={validReader || validOverview ? activeCourseId : undefined}
+        courseTitle={validReader || validOverview ? activeCourseTitle : undefined}
+        pdfUrl={validReader ? chapterMeta.pdfUrl : undefined}
         lectureMode={lectureMode}
-        onToggleLectureMode={readerMatch ? () => setLectureMode((v) => !v) : undefined}
-        onOpenMobileTree={readerMatch ? () => setMobileDrawerOpen(true) : undefined}
+        onToggleLectureMode={validReader ? () => setLectureMode((v) => !v) : undefined}
+        onOpenMobileTree={validReader ? () => setMobileDrawerOpen(true) : undefined}
       />
 
       <div className="flex-1">
         {isCatalog && <CatalogPage onNavigate={navigate} />}
-        {isOverview && <CourseOverviewPage onNavigate={navigate} />}
-        {readerMatch && (
+        {validOverview && (
+          <CourseOverviewPage courseId={activeCourseId} onNavigate={navigate} />
+        )}
+        {validReader && readerMatch && (
           <CourseReaderPage
-            chapterId={readerMatch[1]}
-            unitId={readerMatch[2]}
+            courseId={activeCourseId}
+            chapterId={readerMatch[2]}
+            unitId={readerMatch[3]}
             hash={route.hash}
             lectureMode={lectureMode}
             onToggleLectureMode={() => setLectureMode((v) => !v)}
@@ -106,15 +116,15 @@ export function App() {
             onChapterMetaChange={handleMetaChange}
           />
         )}
-        {!isCatalog && !isOverview && !readerMatch && (
+        {!isCatalog && !validOverview && !validReader && (
           <main className="mx-auto max-w-2xl px-6 py-24 text-center">
             <h1 className="font-editorial text-2xl font-semibold text-[var(--ocw-ink)]">
               未找到对应课程页面
             </h1>
             <p className="mt-3 text-sm text-[var(--ocw-muted)]">
-              可返回申椿学堂首页，或打开课程目录选择章节继续阅读。
+              可返回申椿学堂首页，或选择课程目录继续阅读。
             </p>
-            <div className="mt-6 flex justify-center gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href="/"
                 onClick={(e) => {
@@ -133,7 +143,17 @@ export function App() {
                 }}
                 className="rounded-md border border-[var(--ocw-border-strong)] px-4 py-2 text-sm text-[var(--ocw-ink)] no-underline"
               >
-                浏览《结构估计导论》
+                结构估计导论
+              </a>
+              <a
+                href="/courses/optimal-transport"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/courses/optimal-transport');
+                }}
+                className="rounded-md border border-[var(--ocw-border-strong)] px-4 py-2 text-sm text-[var(--ocw-ink)] no-underline"
+              >
+                最优运输理论
               </a>
             </div>
           </main>
@@ -162,6 +182,16 @@ export function App() {
               className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
             >
               结构估计导论
+            </a>
+            <a
+              href="/courses/optimal-transport"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/courses/optimal-transport');
+              }}
+              className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
+            >
+              最优运输理论
             </a>
             <a
               href="https://healthecon.sencium.org/"

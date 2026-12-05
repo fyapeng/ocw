@@ -1,15 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, Code2, FileDown } from 'lucide-react';
 import { useManifest, useProgress } from '../hooks/useCourseData';
 
 interface CourseOverviewPageProps {
+  courseId: string;
   onNavigate: (to: string) => void;
 }
 
-export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
-  const { manifest, error } = useManifest();
-  const { isDone } = useProgress();
+export function CourseOverviewPage({ courseId, onNavigate }: CourseOverviewPageProps) {
+  const { manifest, error } = useManifest(courseId);
+  const { isDone } = useProgress(courseId);
   const [pathwayId, setPathwayId] = useState('all');
+
+  useEffect(() => {
+    setPathwayId('all');
+  }, [courseId]);
 
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -43,19 +48,27 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
   if (!manifest) {
     return (
       <main className="mx-auto max-w-5xl px-6 py-16 text-sm text-[var(--ocw-muted)]">
-        正在载入《结构估计导论》课程目录...
+        正在载入课程目录...
       </main>
     );
   }
+
+  const isOT = courseId === 'optimal-transport';
 
   return (
     <main className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8 sm:py-16">
       {/* Header block */}
       <section className="border-b border-[var(--ocw-border)] pb-10">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ocw-muted)]">
-          <span>申椿学堂</span>
+          <a
+            href="/"
+            onClick={(e) => handleLink(e, '/')}
+            className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
+          >
+            申椿学堂
+          </a>
           <span>/</span>
-          <span>第三版 {manifest.version}</span>
+          <span>{manifest.version}</span>
         </div>
 
         <h1 className="mt-3 font-editorial text-3xl font-semibold text-[var(--ocw-ink)] sm:text-4xl">
@@ -66,21 +79,23 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
         </p>
 
         <p className="mt-4 max-w-3xl leading-[1.8] text-[var(--ocw-ink-soft)]">
-          全书分为上册方法基础（第一、二部分，第 1–11 章）与下册领域专题（第三至五部分，第 12–27 章），并附四篇工具与阅读路线附录。正文所有方程、命题与图表均支持跨章悬停预览，章末程序提供 Python 与 Julia 双语言对照实现。
+          {isOT
+            ? '全书分为第一卷数理基础（第 1–9 章）、第二卷微观经济基础（第 10–17 章）、第三卷经济学应用（第 18–25 章）及五篇技术附录。每章均包含完整正文、配套精解习题以及可独立核验的 Python 数值证书。'
+            : '全书分为上册方法基础（第一、二部分，第 1–11 章）与下册领域专题（第三至五部分，第 12–27 章），并附四篇工具与阅读路线附录。正文所有方程、命题与图表均支持跨章悬停预览，章末程序提供 Python 与 Julia 双语言对照实现。'}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
-            href="/courses/structural-estimation/preface"
-            onClick={(e) => handleLink(e, '/courses/structural-estimation/preface')}
+            href={`/courses/${courseId}/preface`}
+            onClick={(e) => handleLink(e, `/courses/${courseId}/preface`)}
             className="inline-flex items-center gap-2 rounded-md bg-[var(--ocw-slate)] px-4 py-2 text-sm font-medium text-white no-underline hover:opacity-90"
           >
             <BookOpen className="h-4 w-4" />
-            <span>从前言开始</span>
+            <span>从{isOT ? '序言' : '前言'}开始</span>
           </a>
           <a
-            href="/courses/structural-estimation/ch01"
-            onClick={(e) => handleLink(e, '/courses/structural-estimation/ch01')}
+            href={`/courses/${courseId}/ch01`}
+            onClick={(e) => handleLink(e, `/courses/${courseId}/ch01`)}
             className="inline-flex items-center gap-2 rounded-md border border-[var(--ocw-border-strong)] bg-[var(--ocw-surface-raised)] px-4 py-2 text-sm font-medium text-[var(--ocw-ink)] no-underline hover:bg-[var(--ocw-surface)]"
           >
             <span>进入第 1 章</span>
@@ -92,7 +107,7 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
             className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ocw-border)] px-3.5 py-2 text-sm text-[var(--ocw-ink-soft)] no-underline hover:bg-[var(--ocw-surface)]"
           >
             <FileDown className="h-4 w-4 text-[var(--ocw-teal)]" />
-            <span>下载全书 PDF</span>
+            <span>{isOT ? '下载电子合订 PDF' : '下载全书 PDF'}</span>
           </a>
           <a
             href={manifest.codeZipUrl}
@@ -163,8 +178,8 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
                     <article key={cid} className="py-5">
                       <div className="flex flex-wrap items-baseline justify-between gap-4">
                         <a
-                          href={`/courses/structural-estimation/${cid}`}
-                          onClick={(e) => handleLink(e, `/courses/structural-estimation/${cid}`)}
+                          href={`/courses/${courseId}/${cid}`}
+                          onClick={(e) => handleLink(e, `/courses/${courseId}/${cid}`)}
                           className="group flex items-baseline gap-3 no-underline"
                         >
                           <span className="min-w-[4.5rem] font-mono-tab text-xs font-semibold text-[var(--ocw-teal)]">
@@ -182,7 +197,7 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
                               已读 {completedUnits}/{ch.units.length} 节
                             </span>
                           )}
-                          {ch.hasLabs && <span>Python / Julia</span>}
+                          {ch.hasLabs && <span>{isOT ? 'Python / 证书' : 'Python / Julia'}</span>}
                           <a
                             href={ch.pdfUrl}
                             target="_blank"
@@ -200,9 +215,9 @@ export function CourseOverviewPage({ onNavigate }: CourseOverviewPageProps) {
                             (u: { id: string; number: string; title: string; isAdvanced: boolean }) => (
                               <a
                                 key={u.id}
-                                href={`/courses/structural-estimation/${cid}/${u.id}`}
+                                href={`/courses/${courseId}/${cid}/${u.id}`}
                                 onClick={(e) =>
-                                  handleLink(e, `/courses/structural-estimation/${cid}/${u.id}`)
+                                  handleLink(e, `/courses/${courseId}/${cid}/${u.id}`)
                                 }
                                 className="inline-flex items-baseline gap-1 rounded border border-[var(--ocw-border)] bg-[var(--ocw-surface)]/45 px-2.5 py-1 text-xs text-[var(--ocw-ink-soft)] no-underline transition-colors hover:border-[var(--ocw-slate)] hover:text-[var(--ocw-slate)]"
                               >

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CornerDownLeft, Search, X } from 'lucide-react';
-import { fetchSearchIndex } from '../hooks/useCourseData';
+import { fetchAllSearchIndexes } from '../hooks/useCourseData';
 import type { SearchEntry } from '../types/ocw';
 
 interface SearchDialogProps {
@@ -18,7 +18,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
 
   useEffect(() => {
     if (!open || items.length) return;
-    fetchSearchIndex()
+    fetchAllSearchIndexes()
       .then(setItems)
       .catch(() => {});
   }, [open, items.length]);
@@ -34,7 +34,6 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
     }
   }, [open]);
 
-  // Light-dismiss pointer fallback per Modern Web Guidance dialog guide
   useEffect(() => {
     const dlg = dialogRef.current;
     if (!dlg) return;
@@ -64,10 +63,10 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
     if (!q) return items.slice(0, 14);
     const terms = q.split(/\s+/);
     const matches = items.filter((item) => {
-      const hay = `${item.badge} ${item.title} ${item.chapterTitle || ''}`.toLowerCase();
+      const hay = `${item.courseTitle || ''} ${item.badge} ${item.title} ${item.chapterTitle || ''}`.toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
-    return matches.slice(0, 24);
+    return matches.slice(0, 28);
   }, [items, query]);
 
   useEffect(() => {
@@ -103,7 +102,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby="ocw-search-title"
       onClose={onClose}
-      className="m-auto mt-[10vh] w-[min(640px,calc(100vw-24px))] rounded-xl border border-[var(--ocw-border-strong)] bg-[var(--ocw-paper)] p-0 text-[var(--ocw-ink)] shadow-2xl"
+      className="m-auto mt-[10vh] w-[min(660px,calc(100vw-24px))] rounded-xl border border-[var(--ocw-border-strong)] bg-[var(--ocw-paper)] p-0 text-[var(--ocw-ink)] shadow-2xl"
     >
       <div className="flex flex-col" onKeyDown={handleKeyDown}>
         <form
@@ -115,7 +114,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
         >
           <Search className="h-4 w-4 shrink-0 text-[var(--ocw-muted)]" />
           <h2 id="ocw-search-title" className="sr-only">
-            搜索《结构估计导论》章节、小节与定理
+            搜索课程章节、小节与定理
           </h2>
           <input
             ref={inputRef}
@@ -123,7 +122,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="输入章节名、BLP、Rust、工具变量、识别集合..."
+            placeholder="输入章节、BLP、Sinkhorn、Brenier、识别集合..."
             aria-label="搜索课程内容"
             className="w-full bg-transparent text-sm text-[var(--ocw-ink)] placeholder:text-[var(--ocw-muted)] focus:outline-none"
           />
@@ -140,7 +139,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
         <div className="max-h-[58vh] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <div className="px-4 py-10 text-center text-sm text-[var(--ocw-muted)]">
-              未找到匹配条目，请尝试更换关键词（例如「识别」「离散选择」「BLP」「动态」）。
+              未找到匹配条目，请尝试更换关键词（例如「BLP」「Brenier」「Sinkhorn」「识别」）。
             </div>
           ) : (
             <ul role="listbox" aria-label="搜索结果" className="m-0 list-none space-y-0.5 p-0">
@@ -165,12 +164,13 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                           </span>
                           <span className="truncate font-medium">{item.title}</span>
                         </div>
-                        {item.chapterTitle && (
-                          <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[var(--ocw-muted)]">
-                            <BookOpen className="h-3 w-3 shrink-0" />
-                            <span className="truncate">{item.chapterTitle}</span>
-                          </div>
-                        )}
+                        <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[var(--ocw-muted)]">
+                          <BookOpen className="h-3 w-3 shrink-0" />
+                          <span className="truncate">
+                            {item.courseTitle ? `${item.courseTitle} · ` : ''}
+                            {item.chapterTitle || item.title}
+                          </span>
+                        </div>
                       </div>
                       <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[var(--ocw-muted)]">
                         <span>{kindLabel(item.kind)}</span>

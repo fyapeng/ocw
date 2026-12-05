@@ -5,7 +5,7 @@ interface OcwHeaderProps {
   currentPath: string;
   onNavigate: (to: string) => void;
   onOpenSearch: () => void;
-  inCourse?: boolean;
+  courseId?: string;
   courseTitle?: string;
   pdfUrl?: string;
   lectureMode?: boolean;
@@ -17,7 +17,7 @@ export function OcwHeader({
   currentPath,
   onNavigate,
   onOpenSearch,
-  inCourse = false,
+  courseId,
   courseTitle,
   pdfUrl,
   lectureMode = false,
@@ -29,6 +29,8 @@ export function OcwHeader({
     e.preventDefault();
     onNavigate(to);
   };
+
+  const inCourse = Boolean(courseId && courseTitle);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--ocw-border)] bg-[var(--ocw-paper)]/95 backdrop-blur-sm">
@@ -62,8 +64,8 @@ export function OcwHeader({
                 /
               </span>
               <a
-                href="/courses/structural-estimation"
-                onClick={(e) => handleLink(e, '/courses/structural-estimation')}
+                href={`/courses/${courseId}`}
+                onClick={(e) => handleLink(e, `/courses/${courseId}`)}
                 className="hidden truncate text-sm font-medium text-[var(--ocw-slate)] no-underline hover:underline sm:inline"
               >
                 {courseTitle}
@@ -92,6 +94,17 @@ export function OcwHeader({
                 }`}
               >
                 结构估计导论
+              </a>
+              <a
+                href="/courses/optimal-transport"
+                onClick={(e) => handleLink(e, '/courses/optimal-transport')}
+                className={`no-underline transition-colors ${
+                  currentPath.startsWith('/courses/optimal-transport')
+                    ? 'font-medium text-[var(--ocw-slate)]'
+                    : 'text-[var(--ocw-muted)] hover:text-[var(--ocw-ink)]'
+                }`}
+              >
+                最优运输理论
               </a>
             </nav>
           )}

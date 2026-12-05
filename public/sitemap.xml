@@ -2,4 +2,5 @@
 <urlset xmlns="http://www.sencium.org/schemas/sitemap/0.9">
   <url><loc>https://ocw.sencium.org/</loc></url>
   <url><loc>https://ocw.sencium.org/courses/structural-estimation</loc></url>
+  <url><loc>https://ocw.sencium.org/courses/optimal-transport</loc></url>
 </urlset>

@@ -16,6 +16,7 @@ import { fetchChapter, useManifest, useProgress } from '../hooks/useCourseData';
 import type { ChapterData } from '../types/ocw';
 
 interface CourseReaderPageProps {
+  courseId: string;
   chapterId: string;
   unitId?: string;
   hash?: string;
@@ -28,6 +29,7 @@ interface CourseReaderPageProps {
 }
 
 export function CourseReaderPage({
+  courseId,
   chapterId,
   unitId,
   hash,
@@ -38,8 +40,8 @@ export function CourseReaderPage({
   onNavigate,
   onChapterMetaChange,
 }: CourseReaderPageProps) {
-  const { manifest } = useManifest();
-  const { isDone, toggleDone, markDone } = useProgress();
+  const { manifest } = useManifest(courseId);
+  const { isDone, toggleDone, markDone } = useProgress(courseId);
 
   const [chapter, setChapter] = useState<ChapterData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,12 +53,11 @@ export function CourseReaderPage({
   const drawerRef = useRef<HTMLDialogElement | null>(null);
   const activeNavRef = useRef<HTMLAnchorElement | null>(null);
 
-  // Load chapter JSON
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setLoadError(null);
-    fetchChapter(chapterId)
+    fetchChapter(courseId, chapterId)
       .then((data) => {
         if (!alive) return;
         setChapter(data);
@@ -71,7 +72,7 @@ export function CourseReaderPage({
     return () => {
       alive = false;
     };
-  }, [chapterId, onChapterMetaChange]);
+  }, [courseId, chapterId, onChapterMetaChange]);
 
   const activeUnit = useMemo(() => {
     if (!chapter) return null;
@@ -81,7 +82,6 @@ export function CourseReaderPage({
     return chapter.units[0] || null;
   }, [chapter, unitId]);
 
-  // Flat sequential unit list across the entire textbook
   const flatSequence = useMemo(() => {
     if (!manifest) return [];
     const list: Array<{
@@ -119,7 +119,6 @@ export function CourseReaderPage({
     };
   }, [flatSequence, chapterId, activeUnit]);
 
-  // Handle scroll on unit/hash change + count proofs inside rendered article
   useEffect(() => {
     if (!chapter || !activeUnit) return;
     setProofsExpanded(false);
@@ -144,12 +143,10 @@ export function CourseReaderPage({
     return () => window.cancelAnimationFrame(frame);
   }, [chapter, activeUnit, hash]);
 
-  // Keep active unit visible inside horizontal switcher bar
   useEffect(() => {
     activeNavRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [activeUnit?.id]);
 
-  // Mobile native <dialog> drawer sync
   useEffect(() => {
     const dlg = drawerRef.current;
     if (!dlg) return;
@@ -160,7 +157,6 @@ export function CourseReaderPage({
     }
   }, [mobileDrawerOpen]);
 
-  // Light dismiss fallback for drawer dialog
   useEffect(() => {
     const dlg = drawerRef.current;
     if (!dlg) return;
@@ -184,7 +180,6 @@ export function CourseReaderPage({
     };
   }, []);
 
-  // Intercept internal cross-ref & anchor clicks inside rendered HTML
   const handleArticleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const anchor = (e.target as HTMLElement | null)?.closest('a');
@@ -224,6 +219,8 @@ export function CourseReaderPage({
     return new Map(manifest.chapters.map((c) => [c.id, c]));
   }, [manifest]);
 
+  const isExercisesUnit = activeUnit?.id === 'exercises';
+
   const sidebarContent = manifest ? (
     <nav aria-label="教材章节导航" className="space-y-6 text-sm">
       {manifest.parts.map((part) => (
@@ -243,8 +240,8 @@ export function CourseReaderPage({
               return (
                 <li key={cid}>
                   <a
-                    href={`/courses/structural-estimation/${cid}`}
-                    onClick={(e) => handleNavClick(e, `/courses/structural-estimation/${cid}`)}
+                    href={`/courses/${courseId}/${cid}`}
+                    onClick={(e) => handleNavClick(e, `/courses/${courseId}/${cid}`)}
                     className={`flex items-baseline justify-between gap-2 rounded-md px-2.5 py-1.5 no-underline transition-colors ${
                       isCurrentChapter
                         ? 'bg-[var(--ocw-surface)] font-semibold text-[var(--ocw-slate)]'
@@ -274,9 +271,9 @@ export function CourseReaderPage({
                           return (
                             <li key={u.id}>
                               <a
-                                href={`/courses/structural-estimation/${cid}/${u.id}`}
+                                href={`/courses/${courseId}/${cid}/${u.id}`}
                                 onClick={(e) =>
-                                  handleNavClick(e, `/courses/structural-estimation/${cid}/${u.id}`)
+                                  handleNavClick(e, `/courses/${courseId}/${cid}/${u.id}`)
                                 }
                                 className={`flex items-baseline justify-between gap-1.5 rounded px-2 py-1 text-[0.81rem] no-underline transition-colors ${
                                   active
@@ -310,7 +307,6 @@ export function CourseReaderPage({
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-      {/* Mobile Left Drawer Dialog */}
       <dialog
         ref={drawerRef}
         {...({ closedby: 'any' } as Record<string, string>)}
@@ -343,7 +339,6 @@ export function CourseReaderPage({
             : 'lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_220px]'
         }`}
       >
-        {/* Left Fixed Curriculum Sidebar */}
         {!lectureMode && (
           <aside className="hidden lg:block">
             <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2">
@@ -352,7 +347,6 @@ export function CourseReaderPage({
           </aside>
         )}
 
-        {/* Center Reading Column */}
         <main className={`min-w-0 ${lectureMode ? 'mx-auto w-full max-w-[820px]' : ''}`}>
           {loading && !chapter ? (
             <div className="py-16 text-sm text-[var(--ocw-muted)]">正在载入章节正文...</div>
@@ -362,26 +356,24 @@ export function CourseReaderPage({
             </div>
           ) : chapter && activeUnit ? (
             <>
-              {/* Breadcrumb */}
               <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--ocw-muted)]">
                 <a
-                  href="/courses/structural-estimation"
-                  onClick={(e) => handleNavClick(e, '/courses/structural-estimation')}
+                  href={`/courses/${courseId}`}
+                  onClick={(e) => handleNavClick(e, `/courses/${courseId}`)}
                   className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
                 >
                   {chapter.partTitle}
                 </a>
                 <ChevronRight className="h-3.5 w-3.5" />
                 <a
-                  href={`/courses/structural-estimation/${chapter.id}`}
-                  onClick={(e) => handleNavClick(e, `/courses/structural-estimation/${chapter.id}`)}
+                  href={`/courses/${courseId}/${chapter.id}`}
+                  onClick={(e) => handleNavClick(e, `/courses/${courseId}/${chapter.id}`)}
                   className="text-[var(--ocw-slate)] no-underline hover:underline"
                 >
                   {chapter.fullTitle}
                 </a>
               </div>
 
-              {/* Chapter / Section Title */}
               <div className="mt-3">
                 <div className="flex flex-wrap items-center gap-2.5">
                   {activeUnit.number && (
@@ -400,7 +392,6 @@ export function CourseReaderPage({
                 </div>
               </div>
 
-              {/* Horizontal Section Pills inside current chapter */}
               <div className="mt-5 border-b border-[var(--ocw-border)] pb-3">
                 <div
                   className="ocw-unit-scroller flex items-center gap-1.5 overflow-x-auto"
@@ -413,9 +404,9 @@ export function CourseReaderPage({
                       <a
                         key={u.id}
                         ref={isAct ? activeNavRef : undefined}
-                        href={`/courses/structural-estimation/${chapter.id}/${u.id}`}
+                        href={`/courses/${courseId}/${chapter.id}/${u.id}`}
                         onClick={(e) =>
-                          handleNavClick(e, `/courses/structural-estimation/${chapter.id}/${u.id}`)
+                          handleNavClick(e, `/courses/${courseId}/${chapter.id}/${u.id}`)
                         }
                         className={`shrink-0 rounded-md px-2.5 py-1 text-xs font-medium no-underline transition-colors ${
                           isAct
@@ -432,7 +423,6 @@ export function CourseReaderPage({
                 </div>
               </div>
 
-              {/* Compact Utility Actions Bar when proofs exist or on mobile */}
               {(proofCount > 0 || lectureMode) && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2">
@@ -444,7 +434,13 @@ export function CourseReaderPage({
                       >
                         <ChevronsDownUp className="h-3.5 w-3.5" />
                         <span>
-                          {proofsExpanded ? `收起全部证明 (${proofCount})` : `展开全部证明 (${proofCount})`}
+                          {isExercisesUnit
+                            ? proofsExpanded
+                              ? `收起全部参考解答 (${proofCount})`
+                              : `展开全部参考解答 (${proofCount})`
+                            : proofsExpanded
+                              ? `收起全部证明 (${proofCount})`
+                              : `展开全部证明 (${proofCount})`}
                         </span>
                       </button>
                     )}
@@ -462,7 +458,6 @@ export function CourseReaderPage({
                 </div>
               )}
 
-              {/* Overview Callouts: Learning Objectives, Prerequisites, Reading Guide */}
               {activeUnit.id === 'overview' &&
                 (chapter.objectives.length > 0 ||
                   chapter.prerequisitesHtml ||
@@ -510,7 +505,6 @@ export function CourseReaderPage({
                   </section>
                 )}
 
-              {/* Main Rendered Textbook HTML */}
               <article
                 ref={articleRef}
                 onClick={handleArticleClick}
@@ -518,15 +512,17 @@ export function CourseReaderPage({
                 dangerouslySetInnerHTML={{ __html: activeUnit.html }}
               />
 
-              {/* Hover preview card tethered to .ocw-ref anchors inside articleRef */}
-              <RefHoverCard containerRef={articleRef} />
+              <RefHoverCard courseId={courseId} containerRef={articleRef} />
 
-              {/* Interactive Python / Julia Code Workbench inside the Code unit */}
               {activeUnit.kind === 'code' && (
-                <CodeWorkbench python={chapter.labs.python} julia={chapter.labs.julia} />
+                <CodeWorkbench
+                  key={`${courseId}/${chapter.id}`}
+                  python={chapter.labs.python}
+                  julia={chapter.labs.julia}
+                  certificates={chapter.labs.certificates}
+                />
               )}
 
-              {/* Bottom Completion & Prev / Next Unit Navigation */}
               <footer className="mt-14 border-t border-[var(--ocw-border)] pt-6">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                   <button
@@ -550,18 +546,18 @@ export function CourseReaderPage({
                     className="inline-flex items-center gap-1.5 text-xs text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)] hover:underline"
                   >
                     <FileDown className="h-3.5 w-3.5" />
-                    <span>下载本章排版 PDF（{chapter.numberLabel}）</span>
+                    <span>下载分卷/本章 PDF（{chapter.numberLabel}）</span>
                   </a>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   {prevItem ? (
                     <a
-                      href={`/courses/structural-estimation/${prevItem.chapterId}/${prevItem.unitId}`}
+                      href={`/courses/${courseId}/${prevItem.chapterId}/${prevItem.unitId}`}
                       onClick={(e) =>
                         handleNavClick(
                           e,
-                          `/courses/structural-estimation/${prevItem.chapterId}/${prevItem.unitId}`
+                          `/courses/${courseId}/${prevItem.chapterId}/${prevItem.unitId}`
                         )
                       }
                       className="group flex flex-col rounded-lg border border-[var(--ocw-border)] bg-[var(--ocw-surface-raised)] p-4 no-underline transition-colors hover:border-[var(--ocw-slate)]"
@@ -586,12 +582,12 @@ export function CourseReaderPage({
 
                   {nextItem ? (
                     <a
-                      href={`/courses/structural-estimation/${nextItem.chapterId}/${nextItem.unitId}`}
+                      href={`/courses/${courseId}/${nextItem.chapterId}/${nextItem.unitId}`}
                       onClick={(e) => {
                         markDone(chapter.id, activeUnit.id);
                         handleNavClick(
                           e,
-                          `/courses/structural-estimation/${nextItem.chapterId}/${nextItem.unitId}`
+                          `/courses/${courseId}/${nextItem.chapterId}/${nextItem.unitId}`
                         );
                       }}
                       className="group flex flex-col items-end rounded-lg border border-[var(--ocw-border)] bg-[var(--ocw-surface-raised)] p-4 text-right no-underline transition-colors hover:border-[var(--ocw-slate)]"
@@ -619,13 +615,14 @@ export function CourseReaderPage({
           ) : null}
         </main>
 
-        {/* Right Contextual Rail */}
         {!lectureMode && (
           <aside className="hidden xl:block">
-            <div className="sticky top-20 space-y-6 text-xs">
+            <div className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-6 overflow-y-auto text-xs">
               {activeUnit && activeUnit.subsections.length > 0 && (
                 <div>
-                  <div className="mb-2.5 font-semibold text-[var(--ocw-muted)]">本节内容</div>
+                  <div className="mb-2.5 font-semibold text-[var(--ocw-muted)]">
+                    {isExercisesUnit ? '本节习题' : '本节内容'}
+                  </div>
                   <ul className="m-0 list-none space-y-1.5 border-l border-[var(--ocw-border)] pl-3">
                     {activeUnit.subsections.map((sub) => (
                       <li key={sub.id}>
@@ -665,7 +662,7 @@ export function CourseReaderPage({
                     className="flex w-full items-center gap-2 rounded-md border border-[var(--ocw-border)] bg-[var(--ocw-surface-raised)] px-3 py-2 text-[var(--ocw-ink-soft)] no-underline hover:bg-[var(--ocw-surface)]"
                   >
                     <FileDown className="h-3.5 w-3.5 text-[var(--ocw-teal)]" />
-                    <span>下载本章 PDF</span>
+                    <span>下载 PDF 讲义</span>
                   </a>
                 )}
               </div>

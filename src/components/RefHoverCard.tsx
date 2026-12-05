@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import katex from 'katex';
 import type { RefEntry } from '../types/ocw';
 import { fetchRefs } from '../hooks/useCourseData';
+import { KATEX_MACROS, sanitizeTexForKatex } from '../utils/katexMacros';
 
 interface RefHoverCardProps {
+  courseId: string;
   containerRef: React.RefObject<HTMLElement | null>;
 }
 
@@ -13,13 +16,49 @@ interface ActivePreview {
   placeAbove: boolean;
 }
 
-export function RefHoverCard({ containerRef }: RefHoverCardProps) {
+function decodeHtml(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function renderPreviewMath(htmlStr: string): string {
+  if (!htmlStr || !htmlStr.includes('class="math')) return htmlStr;
+  return htmlStr.replace(
+    /<span\s+class="math\s+(inline|display)">([\s\S]*?)<\/span>/g,
+    (_m, mode, inner) => {
+      const displayMode = mode === 'display';
+      let tex = decodeHtml(inner).trim();
+      if (displayMode && tex.startsWith('\\[') && tex.endsWith('\\]')) {
+        tex = tex.slice(2, -2).trim();
+      } else if (!displayMode && tex.startsWith('\\(') && tex.endsWith('\\)')) {
+        tex = tex.slice(2, -2).trim();
+      }
+      const rendered = katex.renderToString(sanitizeTexForKatex(tex), {
+        output: 'html',
+        displayMode,
+        throwOnError: false,
+        strict: false,
+        trust: true,
+        macros: KATEX_MACROS,
+      });
+      return displayMode ? `<div class="ocw-math-display">${rendered}</div>` : rendered;
+    }
+  );
+}
+
+export function RefHoverCard({ courseId, containerRef }: RefHoverCardProps) {
   const [refs, setRefs] = useState<Record<string, RefEntry> | null>(null);
   const [active, setActive] = useState<ActivePreview | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetchRefs()
+    setRefs(null);
+    setActive(null);
+    fetchRefs(courseId)
       .then((r) => {
         if (alive) setRefs(r);
       })
@@ -27,7 +66,7 @@ export function RefHoverCard({ containerRef }: RefHoverCardProps) {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [courseId]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -111,6 +150,11 @@ export function RefHoverCard({ containerRef }: RefHoverCardProps) {
     };
   }, [containerRef, refs]);
 
+  const renderedPreview = useMemo(() => {
+    if (!active?.entry.previewHtml) return '';
+    return renderPreviewMath(active.entry.previewHtml);
+  }, [active]);
+
   if (!active) return null;
 
   const { entry, x, y, placeAbove } = active;
@@ -133,10 +177,10 @@ export function RefHoverCard({ containerRef }: RefHoverCardProps) {
         </div>
         <span className="shrink-0 text-[11px] text-[var(--ocw-muted)]">{entry.chapterTitle.split('  ')[0]}</span>
       </div>
-      {entry.previewHtml ? (
+      {renderedPreview ? (
         <div
           className="ocw-prose max-h-52 overflow-hidden text-[0.86rem] leading-relaxed text-[var(--ocw-ink-soft)]"
-          dangerouslySetInnerHTML={{ __html: entry.previewHtml }}
+          dangerouslySetInnerHTML={{ __html: renderedPreview }}
         />
       ) : (
         <p className="m-0 text-xs text-[var(--ocw-muted)]">点击跳转至 {entry.chapterTitle}</p>
