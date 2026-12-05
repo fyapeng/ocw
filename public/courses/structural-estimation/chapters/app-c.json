@@ -1,0 +1,78 @@
+{
+  "id": "app-c",
+  "partId": "part-app",
+  "partTitle": "附录 · 数学、编程、复现与路线",
+  "volume": "附录",
+  "numberLabel": "附录 C",
+  "shortLabel": "C",
+  "title": "复现项目指南",
+  "fullTitle": "附录 C  复现项目指南",
+  "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_appendixC.pdf",
+  "objectives": [],
+  "prerequisitesHtml": "",
+  "readingGuideHtml": "",
+  "units": [
+    {
+      "id": "overview",
+      "number": "",
+      "title": "导览",
+      "isAdvanced": false,
+      "kind": "overview",
+      "subsections": [],
+      "html": "<p>一份复现材料应当让另一位研究者知道：论文用了哪份数据，怎样得到估计样本，怎样从模型参数算出政策结果，以及表中的数字在哪里生成。几年以后的作者也会需要这些说明。以补贴与入学的研究为例，复现者既要找到入学概率的估计程序，也要知道哪些学生进入了样本、补贴用什么单位，以及预测的是哪一种政策。</p>\n<p>复现包含两类比较。原始数据、代码和配置文件可以用哈希值核对是否为同一版本；数值输出则要按计算性质判断允许的差异。固定环境、种子和算法有助于重现计算，不同硬件或线性代数库仍可能带来舍入差异。比较数值时，应写明绝对或相对容差，并考察差异是否影响报告的精度与政策判断。哈希核对输入版本，数值比较核对计算结果，各有用途。</p>"
+    },
+    {
+      "id": "sec-01",
+      "number": "C.1",
+      "title": "数据管理与版本",
+      "isAdvanced": false,
+      "kind": "section",
+      "subsections": [
+        {
+          "id": "sec-01-c-1-1",
+          "number": "C.1.1",
+          "title": "目录与数据流"
+        },
+        {
+          "id": "sec-01-c-1-2",
+          "number": "C.1.2",
+          "title": "版本控制"
+        }
+      ],
+      "html": "<h3 id=\"sec-01-c-1-1\" class=\"ocw-subsection\"><span>C.1.1　目录与数据流</span><a href=\"#sec-01-c-1-1\" class=\"ocw-anchor-link\" aria-label=\"复制本节锚点\">#</a></h3>\n<p>可以先从一张结果表向前追溯。补贴方案的入学率来自政策程序，政策程序读取估计参数，估计参数由样本和模型得到，样本又由原始记录清洗而来。按这些工作组织目录，读者便容易找到每一步：</p>\n<div class=\"ocw-codeblock\"><div class=\"ocw-codeblock-head\"><span>bash</span></div><pre><code class=\"language-bash\">project/\n  README.md          # how to run, in which order, how long it takes\n  data/raw/          # never edited by hand; not in version control if restricted\n  data/derived/      # produced by code only\n  src/data/          # cleaning and construction of the analysis sample\n  src/model/         # pure functions: utility, likelihood, equilibrium\n  src/run/           # scripts: estimate, counterfactuals, tables\n  tests/             # identities, derivatives, recovery, regression\n  output/            # tables, figures and logs; produced by code only\n  environment.yml    # or Project.toml and Manifest.toml</code></pre></div>\n<p>原始数据保留下载或接收时的状态，清洗后的文件另存。假设入学记录按学生编号与补贴分配表合并，清洗程序就要明确采用哪个编号、怎样处理重复记录、哪些记录没有匹配，以及入学信息缺失时怎样处理。数据说明中记录每一步前后的样本量，复现者才能判断样本减少来自研究设计还是合并错误。价格按元还是百元、时间按月还是年，也应当与变量定义放在一起。</p>\n<p>估计程序读取固定版本的派生样本，政策程序读取相应的估计结果与政策配置，制表程序再读取政策结果。例如，“统一提高补贴”与“只向低资源家庭提高补贴”可以共用一组估计参数，却需要各自的资格规则和支出计算。把这些规则写进配置或函数，表中的差异就能追溯到政策的差异。手工调整一格结果会切断这条联系，应当回到生成它的程序修改。</p>\n<p>每个派生文件还要说明输入和生成命令。文件名相同未必表示数据相同；来源、取得日期、发布版本或提取条件，以及允许保存时的文件哈希，共同帮助识别输入。数据说明与处理代码应当一起保留，使后来的人能够重新构造样本。</p>\n<h3 id=\"sec-01-c-1-2\" class=\"ocw-subsection\"><span>C.1.2　版本控制</span><a href=\"#sec-01-c-1-2\" class=\"ocw-anchor-link\" aria-label=\"复制本节锚点\">#</a></h3>\n<p>版本控制保存代码、配置与文档的变化。投稿或修改论文时，可以给所用提交加上标签，使表格对应一份确定的源码。大型原始数据、中间文件、缓存和模型输出通常另行存储，并在说明中记录它们与源码版本的关系；受限数据还要保存在协议允许的位置。</p>\n<p>估计耗时较长时，可将已经生成的结果连同提交号、数据版本、配置和随机种子一起归档。复现者可以先用保存的估计结果生成政策表，再决定是否从头估计。说明中应当区分“读取保存结果”和“重新估计”两条运行路径，并注明哪一步尚未重新计算。这样，能读出一张表与能重新得到参数就有了清楚的含义。</p>\n<p>重复模拟或Bootstrap还要把随机抽取与重复编号对应起来。例如，第17次重复使用由主种子和编号17确定的子流，随后无论由哪个进程执行，都使用这组抽取。每次重复内部比较不同参数或政策时，再按计算设计保留共同抽取（第 <a href=\"/courses/structural-estimation/ch04/sec-07\" class=\"ocw-ref\" data-ref=\"sec:num-precision\">4.7</a>节）。</p>\n<p>若有重复未能收敛，应保存失败编号、停止原因和采用的处理规则。只对成功重复计算均值或区间，会把报告对象变成“计算成功条件下”的结果；失败恰好发生在极端样本时，得到的分布还可能明显改变。复现材料因此既要保留成功结果，也要说明失败怎样影响最后的汇总。</p>"
+    },
+    {
+      "id": "sec-02",
+      "number": "C.2",
+      "title": "许可与第三方代码",
+      "isAdvanced": false,
+      "kind": "section",
+      "subsections": [],
+      "html": "<p>复现材料的内容要服从数据使用协议。行政数据或商业数据不能公开时，可以说明数据提供方、申请途径、版本和提取条件，并在许可范围内公开处理与估计代码。获得授权的研究者据此可以在允许的环境中重做计算。</p>\n<p>若允许公开合成数据，可以让它保留真实数据的变量名、取值类型和文件关系，帮助读者运行流程。例如，合成的入学数据仍包含学生编号、补贴和入学指标，但其中的估计值应标明只用于演示。能在合成数据上运行程序，说明流程可以执行；要重现论文中的经验结果，还需要相应的真实数据。汇总统计量也可能受到最小单元格数等披露规则约束，发布以前应按数据提供方的要求检查。</p>\n<p>发布自己的代码时，应说明授予他人哪些使用、复制、修改和分发权限。MIT、BSD等宽松许可通常要求保留著作权与许可声明；分发受GPL约束的衍生作品时，还要遵守相应的许可和源代码提供义务。具体义务取决于采用的许可文本及代码的组合、分发方式。第三方研究代码没有附许可时，应先确认拟议的复制、修改或再分发是否获得授权，必要时联系作者。</p>\n<p>在说明文件中记录第三方代码的来源、版本和所作修改，也有助于理解结果依赖哪些实现。依赖的软件和专用包应按其要求引用。使用生成式AI辅助写代码时，研究者仍需检查代码是否实现了模型、依赖和来源是否清楚（第 <a href=\"/courses/structural-estimation/ch04/sec-07\" class=\"ocw-ref\" data-ref=\"sec:num-precision\">4.7</a>节）。</p>"
+    },
+    {
+      "id": "sec-03",
+      "number": "C.3",
+      "title": "报告规范",
+      "isAdvanced": false,
+      "kind": "section",
+      "subsections": [
+        {
+          "id": "sec-03-c-3-1",
+          "number": "C.3.1",
+          "title": "复现包"
+        },
+        {
+          "id": "sec-03-c-3-2",
+          "number": "C.3.2",
+          "title": "模型与结果"
+        }
+      ],
+      "html": "<h3 id=\"sec-03-c-3-1\" class=\"ocw-subsection\"><span>C.3.1　复现包</span><a href=\"#sec-03-c-3-1\" class=\"ocw-anchor-link\" aria-label=\"复制本节锚点\">#</a></h3>\n<p>复现包的说明可以按第一次运行的顺序写。先交代数据从哪里来、哪些文件已经包含、哪些需要申请，以及实际使用的软件版本和硬件。对受限数据，要让读者在运行以前就知道哪些步骤需要额外授权。</p>\n<p>接着说明起点与顺序。例如，先构造入学样本，再估计参数，随后计算各补贴方案，最后生成表与图。如果提供统一运行脚本，应当说明它覆盖哪些步骤；如果耗时估计可以跳过，应指出它将读取哪一份保存结果。给出主要步骤的预计时间和资源需求，读者才能决定先复现哪部分。</p>\n<p>最后把论文结果与文件对应起来：哪张表由哪个脚本生成，读取什么输入，输出到哪里。随机模拟要能找到种子和抽取规则；已知数值差异要说明大小和原因。期刊的数据与代码政策，例如美国经济学会的政策，可能另有材料和格式要求，提交时还需核对其现行规定。</p>\n<h3 id=\"sec-03-c-3-2\" class=\"ocw-subsection\"><span>C.3.2　模型与结果</span><a href=\"#sec-03-c-3-2\" class=\"ocw-anchor-link\" aria-label=\"复制本节锚点\">#</a></h3>\n<p>复现程序以后，读者还需要判断数字支持什么结论。第 <a href=\"/courses/structural-estimation/ch05/sec-09\" class=\"ocw-ref\" data-ref=\"sec:inf-papers\">5.9</a>节提出读结构论文时需要追问的问题，第 <a href=\"/courses/structural-estimation/ch06/sec-09\" class=\"ocw-ref\" data-ref=\"sec:fp-report\">6.9</a>节给出补贴研究的报告示范。写作时，可以沿着政策问题、识别证据和结果解释展开。</p>\n<p>先定义政策量：比较什么基准、改变哪条规则、观察谁的行为、以什么单位报告福利。式 <a href=\"/courses/structural-estimation/ch05/sec-08#eq-ch05-4\" class=\"ocw-ref\" data-ref=\"eq:inf-parameter-to-policy\">(5.4)</a>把这些内容写成参数与环境的函数。比如，补贴从每名入学者获得一笔固定金额，改为只向符合资格者支付，选择概率、资格构成和政府支出都可能变化；结果旁应写明采用了哪些规则和保持了哪些环境条件。</p>\n<p>然后解释主要参数由什么数据变化约束，以及这些变化是否覆盖政策需要的范围。补贴只在几个额度之间随机变动，便能直接帮助识别这些额度内的入学反应；更高额度下的预测还依赖函数形式或异质性设定。第 <a href=\"/courses/structural-estimation/ch05/sec-06\" class=\"ocw-ref\" data-ref=\"sec:inf-sensitivity\">5.6</a>节的敏感度和信息量分析有助于说明哪些数据特征影响政策结论。来自校准或外部研究的输入，应列明来源、单位和适用人群，并说明其不确定性是否进入政策结果（第 <a href=\"/courses/structural-estimation/ch03/sec-04\" class=\"ocw-ref\" data-ref=\"sec:est-md\">3.4</a>节）。</p>\n<p>数值说明也要对应所求的对象。以最小化负平均对数似然为例，可以报告目标值、梯度范数、不同初值的结果，以及该负似然Hessian的曲率；约束最优点则要按约束条件检查一阶条件。若内部还要求解动态模型或均衡，应说明内层残差怎样影响外层目标。模拟计算还需说明抽取数、种子和更换抽取后的差异。这些信息帮助读者解释优化器的停止状态（第 <a href=\"/courses/structural-estimation/ch04/sec-07\" class=\"ocw-ref\" data-ref=\"sec:num-precision\">4.7</a>节）。</p>\n<p>拟合与验证应说明用了哪些数据。例如，用0、100、200元组估计模型，另用300元组比较预测与观察，就能把估计所用的信息与留出检验分开；预测检验还要计入参数估计误差（第 <a href=\"/courses/structural-estimation/ch05/sec-05\" class=\"ocw-ref\" data-ref=\"sec:inf-testing\">5.5</a>节）。留出范围和比较对象宜在查看结果以前确定。</p>\n<p>最后说明不确定性来自哪里。抽样区间依赖所维持的模型，模拟误差可以通过更换抽取考察，替代设定反映不同的经济限制；部分识别则允许若干结构与已有证据同时相容。它们未必能合成一个标准误。比较两个补贴方案时，应直接报告政策差的区间，并保留两个预测之间的相关性（第 <a href=\"/courses/structural-estimation/ch05/sec-08\" class=\"ocw-ref\" data-ref=\"sec:inf-uncertainty\">5.8</a>节）。</p>\n<p>敏感性分析还应解释结果为何变化。例如，允许补贴敏感度因人而异后，要说明哪些选择数据约束这种差异、重新估计了哪些参数，以及异质性怎样改变高补贴下的预测。若同时改变样本、分布和工具变量，应当说明各项变化的作用。读者由此才能判断，政策结论对哪一种经济假设最为敏感。</p>"
+    }
+  ],
+  "labs": {
+    "python": [],
+    "julia": []
+  }
+}

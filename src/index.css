@@ -1,7 +1,22 @@
 @import "tailwindcss";
 
+:root {
+  --ocw-paper: #faf9f5;
+  --ocw-surface: #f2f0e8;
+  --ocw-surface-raised: #ffffff;
+  --ocw-ink: #161819;
+  --ocw-ink-soft: #383e42;
+  --ocw-muted: #5c6468;
+  --ocw-border: #e2dfd5;
+  --ocw-border-strong: #c8c3b5;
+  --ocw-slate: #143749;
+  --ocw-teal: #1e615f;
+  --ocw-ochre: #9a7440;
+  --ocw-code-bg: #f4f5f3;
+}
+
 @theme {
-  --font-serif-cn: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --font-serif-cn: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-serif-en: "Cormorant Garamond", Georgia, serif;
   --font-sans-ui: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono-tab: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -11,13 +26,22 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans-ui);
+    color: var(--ocw-ink);
+    background-color: var(--ocw-paper);
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: #FAF9F5;
-    color: #141413;
+    background-color: var(--ocw-paper);
+    color: var(--ocw-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
@@ -34,24 +58,450 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 申椿站群导航 */
-.sencium-network {
-  background: #222b28;
-  color: #f3f1e9;
-  padding: 20px clamp(20px, 5vw, 72px);
-  font: 14px/1.6 system-ui, sans-serif;
+/* Native dialog rules following Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
 }
-.sencium-network .sn-inner {
-  max-width: 1200px;
-  margin: 0 auto;
+
+dialog::backdrop {
+  background: rgba(20, 26, 29, 0.36);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: block;
+}
+
+/* Textbook Lecture Prose */
+.ocw-prose {
+  font-family: var(--font-serif-cn);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  color: var(--ocw-ink);
+  max-width: 72ch;
+}
+
+.ocw-prose .katex {
+  font-size: 1.07em;
+}
+
+.ocw-prose--lecture {
+  font-size: 1.25rem;
+  line-height: 1.95;
+  max-width: 68ch;
+}
+
+.ocw-prose p {
+  margin: 0 0 1.2em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.ocw-prose strong {
+  font-weight: 700;
+  color: var(--ocw-slate);
+}
+
+.ocw-prose ul,
+.ocw-prose ol {
+  margin: 0.9em 0 1.25em;
+  padding-left: 1.75em;
+}
+
+.ocw-prose ul {
+  list-style-type: disc;
+}
+
+.ocw-prose ol {
+  list-style-type: decimal;
+}
+
+.ocw-prose li {
+  margin-bottom: 0.45em;
+}
+
+.ocw-prose li > p:last-child {
+  margin-bottom: 0;
+}
+
+.ocw-prose h3.ocw-subsection {
+  font-family: var(--font-sans-ui);
+  font-size: 1.22rem;
+  font-weight: 650;
+  color: var(--ocw-slate);
+  margin: 2.25rem 0 0.95rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ocw-border);
+  scroll-margin-top: 5.5rem;
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 26px;
+  align-items: center;
+  gap: 0.5rem;
 }
-.sencium-network .sn-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.sencium-network a { color: #e3e6dc; font: inherit; text-decoration: none; padding: 3px 0; }
-.sencium-network a.sn-brand { color: #fff; font-family: Georgia, serif; font-weight: bold; }
-.sencium-network a:hover, .sencium-network a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
-.sencium-network a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
-/* end sencium-network */
+
+.ocw-anchor-link {
+  opacity: 0;
+  font-size: 0.85em;
+  font-family: var(--font-mono-tab);
+  color: var(--ocw-muted);
+  text-decoration: none;
+  padding: 0 0.25rem;
+  transition: opacity 0.15s ease;
+}
+
+h3.ocw-subsection:hover .ocw-anchor-link,
+.ocw-env-head:hover .ocw-anchor-link,
+.ocw-anchor-link:focus-visible {
+  opacity: 1;
+}
+
+.ocw-prose h4 {
+  font-family: var(--font-sans-ui);
+  font-size: 1.02rem;
+  font-weight: 650;
+  color: var(--ocw-slate);
+  margin: 1.6rem 0 0.55rem;
+}
+
+.ocw-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 2px solid var(--ocw-border-strong);
+  color: var(--ocw-ink-soft);
+  background: rgba(242, 240, 232, 0.55);
+}
+
+/* Display math scrolling on small viewports */
+.ocw-math-display {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.ocw-math-display .katex-display {
+  margin: 0.35rem 0;
+}
+
+.ocw-eq-anchor {
+  display: block;
+  scroll-margin-top: 6rem;
+}
+
+/* Cross reference inline anchors */
+.ocw-ref {
+  color: var(--ocw-teal);
+  text-decoration: underline;
+  text-decoration-color: rgba(30, 97, 95, 0.35);
+  text-underline-offset: 3px;
+  font-family: var(--font-sans-ui);
+  font-weight: 500;
+  padding: 0 1px;
+  border-radius: 3px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ocw-ref:hover,
+.ocw-ref:focus-visible {
+  background-color: rgba(30, 97, 95, 0.1);
+  color: var(--ocw-slate);
+  outline: none;
+}
+
+/* Formal Environments (Theorem, Proposition, Definition, Assumption, Example...) */
+.ocw-env {
+  margin: 1.6rem 0;
+  padding: 1rem 1.25rem 0.9rem;
+  border-left: 3px solid var(--ocw-teal);
+  background: rgba(242, 240, 232, 0.52);
+  border-radius: 0 6px 6px 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.ocw-env--definition,
+.ocw-env--assumption {
+  border-left-color: var(--ocw-slate);
+}
+
+.ocw-env--example,
+.ocw-env--counterexample {
+  border-left-color: var(--ocw-ochre);
+  background: rgba(250, 249, 245, 0.9);
+  border-top: 1px solid var(--ocw-border);
+  border-right: 1px solid var(--ocw-border);
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.ocw-env--remark {
+  border-left-color: var(--ocw-muted);
+  background: transparent;
+}
+
+.ocw-env-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-sans-ui);
+}
+
+.ocw-env-badge {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ocw-slate);
+}
+
+.ocw-env--theorem .ocw-env-badge,
+.ocw-env--proposition .ocw-env-badge,
+.ocw-env--lemma .ocw-env-badge,
+.ocw-env--corollary .ocw-env-badge {
+  color: var(--ocw-teal);
+}
+
+.ocw-env-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ocw-ink);
+}
+
+.ocw-env-body > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Collapsible Proofs */
+.ocw-proof {
+  margin: 0.85rem 0 1.6rem;
+  border: 1px solid var(--ocw-border);
+  border-radius: 6px;
+  background: var(--ocw-surface-raised);
+}
+
+.ocw-proof-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-sans-ui);
+  font-size: 0.88rem;
+  color: var(--ocw-slate);
+  user-select: none;
+}
+
+.ocw-proof-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ocw-proof-label {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ocw-proof-label::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.8em;
+  transition: transform 0.15s ease;
+}
+
+.ocw-proof[open] .ocw-proof-label::before {
+  transform: rotate(90deg);
+}
+
+.ocw-proof-hint {
+  font-size: 0.78rem;
+  color: var(--ocw-muted);
+}
+
+.ocw-proof[open] .ocw-proof-hint {
+  display: none;
+}
+
+.ocw-proof-body {
+  padding: 0.85rem 1.15rem 1rem;
+  border-top: 1px solid var(--ocw-border);
+}
+
+.ocw-proof-body > p:last-of-type {
+  display: inline;
+}
+
+.ocw-qed {
+  display: inline-block;
+  margin-left: 0.55rem;
+  color: var(--ocw-ochre);
+  font-size: 0.78em;
+}
+
+/* Figures & Tables */
+.ocw-figure {
+  margin: 1.85rem 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.ocw-figure-frame {
+  background: #ffffff;
+  border: 1px solid var(--ocw-border);
+  border-radius: 6px;
+  padding: 0.85rem;
+}
+
+.ocw-figure-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.ocw-figure-caption,
+.ocw-table-caption {
+  margin-top: 0.65rem;
+  font-family: var(--font-sans-ui);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ocw-muted);
+}
+
+.ocw-table-caption {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+
+.ocw-fig-badge {
+  font-weight: 700;
+  color: var(--ocw-slate);
+  margin-right: 0.6rem;
+}
+
+.ocw-table-figure {
+  margin: 1.85rem 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.ocw-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--ocw-border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.ocw-table-wrap table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-family: var(--font-sans-ui);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.ocw-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ocw-surface);
+  color: var(--ocw-slate);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1.5px solid var(--ocw-border-strong);
+  white-space: nowrap;
+}
+
+.ocw-table-wrap tbody td,
+.ocw-table-wrap tbody th {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--ocw-border);
+  vertical-align: top;
+  min-width: 7.5rem;
+}
+
+.ocw-table-wrap tbody td:first-child,
+.ocw-table-wrap tbody th:first-child {
+  white-space: nowrap;
+  min-width: auto;
+  font-weight: 500;
+  color: var(--ocw-slate);
+}
+
+.ocw-table-wrap tbody tr:last-child td,
+.ocw-table-wrap tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* Inline Code Blocks */
+.ocw-codeblock {
+  margin: 1.35rem 0;
+  border: 1px solid var(--ocw-border);
+  border-radius: 6px;
+  background: var(--ocw-code-bg);
+  overflow: hidden;
+}
+
+.ocw-codeblock-head {
+  padding: 0.35rem 0.85rem;
+  border-bottom: 1px solid var(--ocw-border);
+  font-family: var(--font-mono-tab);
+  font-size: 0.72rem;
+  color: var(--ocw-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ocw-codeblock pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono-tab);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #1f2428;
+}
+
+.ocw-prose code:not(pre code) {
+  font-family: var(--font-mono-tab);
+  font-size: 0.86em;
+  background: rgba(20, 55, 73, 0.06);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* Bibliography inside Summary */
+.ocw-bibliography .csl-bib-body {
+  font-family: var(--font-sans-ui);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ocw-ink-soft);
+}
+
+.ocw-bibliography .csl-entry {
+  margin-bottom: 0.6rem;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+}
+
+/* Tab underline per Modern Web Guidance */
+.ocw-tab[aria-selected="true"] {
+  position: relative;
+  color: var(--ocw-slate);
+}
+
+.ocw-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--ocw-slate);
+}
+
+/* Horizontal scrollable unit pills */
+.ocw-unit-scroller {
+  scrollbar-width: none;
+}
+
+.ocw-unit-scroller::-webkit-scrollbar {
+  display: none;
+}

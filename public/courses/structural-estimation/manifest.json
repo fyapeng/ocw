@@ -1,0 +1,3077 @@
+{
+  "courseId": "structural-estimation",
+  "title": "结构估计导论",
+  "subtitle": "Introduction to Structural Estimation",
+  "version": "v3.0.2",
+  "codeVersion": "v3.0.1",
+  "textbookPdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_Textbook.pdf",
+  "codeZipUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_Code_v3.0.1.zip",
+  "parts": [
+    {
+      "id": "front",
+      "volume": "导读",
+      "title": "前言",
+      "chapters": [
+        "preface"
+      ]
+    },
+    {
+      "id": "part-1",
+      "volume": "上册 · 方法基础",
+      "title": "第一部分 · 概念框架",
+      "chapters": [
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch06"
+      ]
+    },
+    {
+      "id": "part-2",
+      "volume": "上册 · 方法基础",
+      "title": "第二部分 · 选择理论",
+      "chapters": [
+        "ch07",
+        "ch08",
+        "ch09",
+        "ch10",
+        "ch11"
+      ]
+    },
+    {
+      "id": "part-3",
+      "volume": "下册 · 领域专题",
+      "title": "第三部分 · 产业组织",
+      "chapters": [
+        "ch12",
+        "ch13",
+        "ch14",
+        "ch15",
+        "ch16"
+      ]
+    },
+    {
+      "id": "part-4",
+      "volume": "下册 · 领域专题",
+      "title": "第四部分 · 劳动与公共经济",
+      "chapters": [
+        "ch17",
+        "ch18",
+        "ch19",
+        "ch20",
+        "ch21",
+        "ch22",
+        "ch23",
+        "ch24"
+      ]
+    },
+    {
+      "id": "part-5",
+      "volume": "下册 · 领域专题",
+      "title": "第五部分 · 宏观与贸易",
+      "chapters": [
+        "ch25",
+        "ch26",
+        "ch27"
+      ]
+    },
+    {
+      "id": "part-app",
+      "volume": "附录",
+      "title": "附录 · 数学、编程、复现与路线",
+      "chapters": [
+        "app-a",
+        "app-b",
+        "app-c",
+        "app-d"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "preface",
+      "partId": "front",
+      "partTitle": "前言",
+      "volume": "导读",
+      "numberLabel": "前言",
+      "shortLabel": "前言",
+      "title": "前言",
+      "fullTitle": "前言",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_Textbook.pdf",
+      "hasLabs": false,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导言",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-s01",
+          "number": "",
+          "title": "为什么学习结构估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s02",
+          "number": "",
+          "title": "结构估计怎样成为经济学的研究方法",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s03",
+          "number": "",
+          "title": "本书怎样写成",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s04",
+          "number": "",
+          "title": "AI时代的结构估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s05",
+          "number": "",
+          "title": "全书的结构",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s06",
+          "number": "",
+          "title": "怎样使用这本书",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s07",
+          "number": "",
+          "title": "符号",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-s08",
+          "number": "",
+          "title": "程序",
+          "isAdvanced": false,
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "id": "ch01",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 1 章",
+      "shortLabel": "1",
+      "title": "导言：结构、反事实与三个层次",
+      "fullTitle": "第 1 章  导言：结构、反事实与三个层次",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch01.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "1.1",
+          "title": "四类经验问题",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "1.2",
+          "title": "结构与约化式",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "1.3",
+          "title": "反事实是在新环境中重新求解",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "1.4",
+          "title": "结构模型由什么组成",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "1.5",
+          "title": "识别、估计、推断",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "1.6",
+          "title": "政策选择需要什么",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "1.7",
+          "title": "全书的安排",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 2 章",
+      "shortLabel": "2",
+      "title": "识别",
+      "fullTitle": "第 2 章  识别",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch02.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "2.1",
+          "title": "从回归说起",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "2.2",
+          "title": "工具变量与联立方程",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "2.3",
+          "title": "面板、双重差分与断点",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "2.4",
+          "title": "一般框架：结构、观测分布与识别集合",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "2.5",
+          "title": "参数识别与规范化",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "2.6",
+          "title": "结构限制与识别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "2.7",
+          "title": "局部效应的外推与反事实识别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "2.8",
+          "title": "部分识别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "2.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 3 章",
+      "shortLabel": "3",
+      "title": "估计：似然、矩条件、模拟与贝叶斯",
+      "fullTitle": "第 3 章  估计：似然、矩条件、模拟与贝叶斯",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch03.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "3.1",
+          "title": "从矩条件到极值估计量",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "3.2",
+          "title": "最大似然",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "3.3",
+          "title": "广义矩估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "3.4",
+          "title": "最小距离与多阶段估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "3.5",
+          "title": "模拟估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "3.6",
+          "title": "贝叶斯估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "3.7",
+          "title": "正交矩与去偏估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "3.8",
+          "title": "无似然方法与机器学习",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "3.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 4 章",
+      "shortLabel": "4",
+      "title": "计算",
+      "fullTitle": "第 4 章  计算",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch04.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "4.1",
+          "title": "浮点运算、条件数与数值稳定",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "4.2",
+          "title": "优化",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "4.3",
+          "title": "积分：求积、模拟、准Monte Carlo与稀疏网格",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "4.4",
+          "title": "方程组、不动点与均衡求解",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "4.5",
+          "title": "导数与自动微分",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "4.6",
+          "title": "函数逼近与插值",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "4.7",
+          "title": "数值精度、统计误差与复现",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "4.8",
+          "title": "性能、并行与GPU",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "4.9",
+          "title": "深度学习求解高维动态模型",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 5 章",
+      "shortLabel": "5",
+      "title": "推断与模型评价",
+      "fullTitle": "第 5 章  推断与模型评价",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch05.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "5.1",
+          "title": "标准误：从回归到结构模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "5.2",
+          "title": "政策量的推断",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "5.3",
+          "title": "弱识别与参数边界",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "5.4",
+          "title": "部分识别下的推断",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "5.5",
+          "title": "模型检验与模型比较",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "5.6",
+          "title": "敏感性：哪些矩决定政策结论",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "5.7",
+          "title": "误设与局部稳健性",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "5.8",
+          "title": "政策不确定性的来源与报告",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "5.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "partId": "part-1",
+      "partTitle": "第一部分 · 概念框架",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 6 章",
+      "shortLabel": "6",
+      "title": "第一个完整的结构研究：补贴与入学选择",
+      "fullTitle": "第 6 章  第一个完整的结构研究：补贴与入学选择",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch06.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "6.1",
+          "title": "问题、试点设计与分析计划",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "6.2",
+          "title": "模型、假设与识别阶梯",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "6.3",
+          "title": "估计、拟合诊断与程序",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "6.4",
+          "title": "反事实：入学率曲线与外推",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "6.5",
+          "title": "政策比较与最优补贴",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "6.6",
+          "title": "福利与财政",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "6.7",
+          "title": "检验与修正",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "6.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "6.9",
+          "title": "报告结果与后续各章的扩展",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "partId": "part-2",
+      "partTitle": "第二部分 · 选择理论",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 7 章",
+      "shortLabel": "7",
+      "title": "离散选择",
+      "fullTitle": "第 7 章  离散选择",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch07.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "7.1",
+          "title": "随机效用与规范化",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "7.2",
+          "title": "Logit、嵌套Logit与GEV",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "7.3",
+          "title": "Probit与相关误差",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "7.4",
+          "title": "随机系数与混合Logit",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "7.5",
+          "title": "面板数据与潜在类别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "7.6",
+          "title": "内生属性与控制函数",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "7.7",
+          "title": "选择福利",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "7.8",
+          "title": "考虑集、搜索与有限注意",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "7.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "partId": "part-2",
+      "partTitle": "第二部分 · 选择理论",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 8 章",
+      "shortLabel": "8",
+      "title": "自选择与政策效应",
+      "fullTitle": "第 8 章  自选择与政策效应",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch08.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "8.1",
+          "title": "潜在结果、选择与观测",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "8.2",
+          "title": "正态样本选择模型与两步法",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "8.3",
+          "title": "Roy模型与比较优势",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "8.4",
+          "title": "边际处理效应与政策相关处理效应",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "8.5",
+          "title": "离散工具下的识别：线性规划方法与界",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "8.6",
+          "title": "多值处理与广义Roy模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "8.7",
+          "title": "异质效应下的工具变量：两条路线",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "8.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "partId": "part-2",
+      "partTitle": "第二部分 · 选择理论",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 9 章",
+      "shortLabel": "9",
+      "title": "潜在变量与未观测异质性",
+      "fullTitle": "第 9 章  潜在变量与未观测异质性",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch09.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "9.1",
+          "title": "测量误差",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "9.2",
+          "title": "重复测量、Kotlarski定理与谱分解",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "9.3",
+          "title": "因子模型、规范化与测量不变性",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "9.4",
+          "title": "有限混合、离散化异质性与行为方程",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "9.5",
+          "title": "隐Markov模型：滤波、平滑与EM",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "9.6",
+          "title": "线性高斯状态空间与Kalman滤波",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "9.7",
+          "title": "贝叶斯学习模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "9.8",
+          "title": "非线性状态空间与粒子滤波",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "9.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "partId": "part-2",
+      "partTitle": "第二部分 · 选择理论",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 10 章",
+      "shortLabel": "10",
+      "title": "动态选择：动态规划与动态离散选择",
+      "fullTitle": "第 10 章  动态选择：动态规划与动态离散选择",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch10.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "10.1",
+          "title": "有限期与无限期问题",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "10.2",
+          "title": "求解方法",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "10.3",
+          "title": "离散选择的动态规划",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "10.4",
+          "title": "嵌套不动点估计与路径似然",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "10.5",
+          "title": "条件选择概率方法",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "10.6",
+          "title": "识别：流收益、贴现因子与反事实",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "10.7",
+          "title": "未观测类型与初始条件",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "10.8",
+          "title": "动态反事实与福利",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "10.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "partId": "part-2",
+      "partTitle": "第二部分 · 选择理论",
+      "volume": "上册 · 方法基础",
+      "numberLabel": "第 11 章",
+      "shortLabel": "11",
+      "title": "策略互动与均衡",
+      "fullTitle": "第 11 章  策略互动与均衡",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch11.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "11.1",
+          "title": "市场清算均衡与比较静态",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "11.2",
+          "title": "完全信息静态博弈",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "11.3",
+          "title": "不完全信息博弈与贝叶斯均衡",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "11.4",
+          "title": "多重均衡、均衡选择与模型完备化",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "11.5",
+          "title": "矩不等式与集合估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "11.6",
+          "title": "社会互动与网络",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "11.7",
+          "title": "动态博弈预览",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "11.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "partId": "part-3",
+      "partTitle": "第三部分 · 产业组织",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 12 章",
+      "shortLabel": "12",
+      "title": "需求",
+      "fullTitle": "第 12 章  需求",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch12.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "12.1",
+          "title": "需求理论回顾",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "12.2",
+          "title": "连续需求系统：AIDS、QUAIDS与聚合",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "12.3",
+          "title": "产品空间与特征空间",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "12.4",
+          "title": "市场份额反演与BLP估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "12.5",
+          "title": "识别与工具变量",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "12.6",
+          "title": "微观数据与微观矩",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "12.7",
+          "title": "替代模式、转移率与新产品福利",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "12.8",
+          "title": "零份额、反演误差与非参数需求",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "12.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch13",
+      "partId": "part-3",
+      "partTitle": "第三部分 · 产业组织",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 13 章",
+      "shortLabel": "13",
+      "title": "定价、合并与进入",
+      "fullTitle": "第 13 章  定价、合并与进入",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch13.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "13.1",
+          "title": "Bertrand定价与成本恢复",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "13.2",
+          "title": "行为模式的检验",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "13.3",
+          "title": "成本传导与税收归宿",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "13.4",
+          "title": "合并模拟与合并回顾",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "13.5",
+          "title": "纵向关系：合同、议价与Nash-in-Nash",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "13.6",
+          "title": "进入：阈值与异质企业",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "13.7",
+          "title": "进入的界、产品选择与进入政策",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "13.8",
+          "title": "容量约束与两边市场",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "13.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "partId": "part-3",
+      "partTitle": "第三部分 · 产业组织",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 14 章",
+      "shortLabel": "14",
+      "title": "拍卖与采购",
+      "fullTitle": "第 14 章  拍卖与采购",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch14.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "14.1",
+          "title": "拍卖理论回顾",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "14.2",
+          "title": "由出价恢复价值",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "14.3",
+          "title": "放松基准假设",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "14.4",
+          "title": "内生进入与保留价",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "14.5",
+          "title": "采购、评分拍卖与合同",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "14.6",
+          "title": "多单位拍卖与市场设计",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "14.7",
+          "title": "动态拍卖与长期合约",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "14.8",
+          "title": "机制反事实",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "14.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch15",
+      "partId": "part-3",
+      "partTitle": "第三部分 · 产业组织",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 15 章",
+      "shortLabel": "15",
+      "title": "动态需求与动态博弈",
+      "fullTitle": "第 15 章  动态需求与动态博弈",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch15.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "15.1",
+          "title": "耐用品与可储存商品的需求",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "15.2",
+          "title": "Markov完美均衡",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "15.3",
+          "title": "Ericson--Pakes框架与计算",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "15.4",
+          "title": "两步估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "15.5",
+          "title": "均衡多重性",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "15.6",
+          "title": "动态反事实",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "15.7",
+          "title": "连续时间博弈与快照数据",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "15.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch16",
+      "partId": "part-3",
+      "partTitle": "第三部分 · 产业组织",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 16 章",
+      "shortLabel": "16",
+      "title": "生产函数、加成与资源错配",
+      "fullTitle": "第 16 章  生产函数、加成与资源错配",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch16.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "16.1",
+          "title": "同时性与选择",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "16.2",
+          "title": "控制函数",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "16.3",
+          "title": "总产出生产函数",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "16.4",
+          "title": "加成：生产法、需求法与争议",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "16.5",
+          "title": "投资、调整成本与企业动态",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "16.6",
+          "title": "资源错配的测量",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "16.7",
+          "title": "企业动态与总量生产率",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "16.8",
+          "title": "联合估计、推断与外部验证",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "16.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch17",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 17 章",
+      "shortLabel": "17",
+      "title": "劳动供给与税收",
+      "fullTitle": "第 17 章  劳动供给与税收",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch17.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "17.1",
+          "title": "静态劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "17.2",
+          "title": "非线性预算集",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "17.3",
+          "title": "离散选择劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "17.4",
+          "title": "聚束估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "17.5",
+          "title": "跨期劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "17.6",
+          "title": "家庭联合劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "17.7",
+          "title": "弹性的分歧",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "17.8",
+          "title": "税制改革的反事实",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "17.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch18",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 18 章",
+      "shortLabel": "18",
+      "title": "劳动市场：搜索、工资决定与雇主市场势力",
+      "fullTitle": "第 18 章  劳动市场：搜索、工资决定与雇主市场势力",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch18.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "18.1",
+          "title": "部分均衡搜索：保留工资与持续期数据",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "18.2",
+          "title": "均衡搜索与工资分布：Burdett--Mortensen",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "18.3",
+          "title": "在职搜索与职位阶梯",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "18.4",
+          "title": "企业与劳动者的异质性：工资分解与分选",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "18.5",
+          "title": "雇主市场势力",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "18.6",
+          "title": "寡头劳动市场",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "18.7",
+          "title": "政策反事实：最低工资、失业保险与反垄断",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "18.8",
+          "title": "多维技能与工作任务的匹配",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "18.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch19",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 19 章",
+      "shortLabel": "19",
+      "title": "人力资本与生命周期",
+      "fullTitle": "第 19 章  人力资本与生命周期",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch19.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "19.1",
+          "title": "离散--连续生命周期环境",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "19.2",
+          "title": "教育与职业选择：Keane--Wolpin",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "19.3",
+          "title": "人力资本积累与劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "19.4",
+          "title": "收入风险、保险与储蓄",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "19.5",
+          "title": "退休",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "19.6",
+          "title": "估计：模拟矩、辅助数据与外部校准",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "19.7",
+          "title": "验证：用政策变化检验生命周期模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "19.8",
+          "title": "大状态空间的近似与求解",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "19.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch20",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 20 章",
+      "shortLabel": "20",
+      "title": "教育",
+      "fullTitle": "第 20 章  教育",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch20.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "20.1",
+          "title": "教育选择与回报",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "20.2",
+          "title": "大学选择、学费补贴与信贷约束",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "20.3",
+          "title": "择校机制下的偏好估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "20.4",
+          "title": "学校容量、录取规则与学校的反应",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "20.5",
+          "title": "技能形成：动态因子模型与生产技术的识别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "20.6",
+          "title": "父母投资与早期干预",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "20.7",
+          "title": "教育政策的完整比较",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "20.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch21",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 21 章",
+      "shortLabel": "21",
+      "title": "家庭：婚姻、生育与家庭内部配置",
+      "fullTitle": "第 21 章  家庭：婚姻、生育与家庭内部配置",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch21.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "21.1",
+          "title": "一元模型与集体模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "21.2",
+          "title": "集体模型的识别",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "21.3",
+          "title": "家庭内部的跨期决策：承诺与有限承诺",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "21.4",
+          "title": "婚姻市场：可转移效用匹配与Choo--Siow",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "21.5",
+          "title": "匹配函数的识别与估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "21.6",
+          "title": "生育与儿童投入",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "21.7",
+          "title": "离婚、法律与家庭资源分配",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "21.8",
+          "title": "不可转移效用匹配",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "21.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch22",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 22 章",
+      "shortLabel": "22",
+      "title": "财政：转移支付、项目参与与福利评价",
+      "fullTitle": "第 22 章  财政：转移支付、项目参与与福利评价",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch22.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "22.1",
+          "title": "福利评价的两种路线",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "22.2",
+          "title": "公共资金边际价值",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "22.3",
+          "title": "项目参与",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "22.4",
+          "title": "转移支付的设计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "22.5",
+          "title": "最优税收与结构模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "22.6",
+          "title": "实验与结构模型的结合",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "22.7",
+          "title": "发展中的应用：风险分担、信贷与小额金融",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "22.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch23",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 23 章",
+      "shortLabel": "23",
+      "title": "社会保险：失业、残疾与养老",
+      "fullTitle": "第 23 章  社会保险：失业、残疾与养老",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch23.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "23.1",
+          "title": "理论框架：Baily--Chetty公式",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "23.2",
+          "title": "失业保险：流动性与道德风险",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "23.3",
+          "title": "失业保险的动态结构模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "23.4",
+          "title": "残疾保险：筛选、激励与劳动供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "23.5",
+          "title": "养老与退休",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "23.6",
+          "title": "储蓄、预防性动机与挤出",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "23.7",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch24",
+      "partId": "part-4",
+      "partTitle": "第四部分 · 劳动与公共经济",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 24 章",
+      "shortLabel": "24",
+      "title": "健康与医疗",
+      "fullTitle": "第 24 章  健康与医疗",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch24.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "24.1",
+          "title": "保险市场中的逆向选择",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "24.2",
+          "title": "道德风险与医疗利用",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "24.3",
+          "title": "计划选择、惯性与选择摩擦",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "24.4",
+          "title": "非线性合同下的动态医疗需求",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "24.5",
+          "title": "健康资本、医疗支出风险与老年储蓄",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "24.6",
+          "title": "长期护理与护理院市场",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "24.7",
+          "title": "医疗服务供给",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "24.8",
+          "title": "医生决策与支付制度",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "24.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch25",
+      "partId": "part-5",
+      "partTitle": "第五部分 · 宏观与贸易",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 25 章",
+      "shortLabel": "25",
+      "title": "宏观模型的估计与冲击识别",
+      "fullTitle": "第 25 章  宏观模型的估计与冲击识别",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch25.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "25.1",
+          "title": "线性化与理性预期解",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "25.2",
+          "title": "从结构解到状态空间",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "25.3",
+          "title": "似然与贝叶斯估计",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "25.4",
+          "title": "宏观模型中的识别问题",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "25.5",
+          "title": "结构VAR",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "25.6",
+          "title": "外部工具与局部投影",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "25.7",
+          "title": "地区差异与总量效应",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "25.8",
+          "title": "脉冲响应匹配与识别的矩",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "25.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch26",
+      "partId": "part-5",
+      "partTitle": "第五部分 · 宏观与贸易",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 26 章",
+      "shortLabel": "26",
+      "title": "异质主体宏观",
+      "fullTitle": "第 26 章  异质主体宏观",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch26.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "26.1",
+          "title": "不完全市场模型与稳态分布",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "26.2",
+          "title": "总量冲击与近似加总",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "26.3",
+          "title": "HANK：货币与财政政策的分布效应",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "26.4",
+          "title": "序列空间Jacobian",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "26.5",
+          "title": "用微观数据约束宏观模型",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "26.6",
+          "title": "估计HANK",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "26.7",
+          "title": "连续时间方法",
+          "isAdvanced": true,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "26.8",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "ch27",
+      "partId": "part-5",
+      "partTitle": "第五部分 · 宏观与贸易",
+      "volume": "下册 · 领域专题",
+      "numberLabel": "第 27 章",
+      "shortLabel": "27",
+      "title": "贸易与空间",
+      "fullTitle": "第 27 章  贸易与空间",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_ch27.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "27.1",
+          "title": "结构引力",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "27.2",
+          "title": "贸易弹性与福利",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "27.3",
+          "title": "反事实求解：精确帽代数",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "27.4",
+          "title": "生产网络与多部门贸易",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "27.5",
+          "title": "关税与贸易政策",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "27.6",
+          "title": "空间均衡",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "27.7",
+          "title": "城市内部、分选与集聚",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "27.8",
+          "title": "基础设施、迁移与调整",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-09",
+          "number": "27.9",
+          "title": "论文案例",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "code",
+          "number": "",
+          "title": "程序演示",
+          "isAdvanced": false,
+          "kind": "code"
+        },
+        {
+          "id": "summary",
+          "number": "",
+          "title": "本章小结",
+          "isAdvanced": false,
+          "kind": "summary"
+        }
+      ]
+    },
+    {
+      "id": "app-a",
+      "partId": "part-app",
+      "partTitle": "附录 · 数学、编程、复现与路线",
+      "volume": "附录",
+      "numberLabel": "附录 A",
+      "shortLabel": "A",
+      "title": "数学",
+      "fullTitle": "附录 A  数学",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_appendixA.pdf",
+      "hasLabs": true,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "A.1",
+          "title": "测度与条件期望",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "A.2",
+          "title": "正态分布与极值分布",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "A.3",
+          "title": "矩阵",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "A.4",
+          "title": "有限状态Markov链",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-05",
+          "number": "A.5",
+          "title": "最优化：包络定理与对偶",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-06",
+          "number": "A.6",
+          "title": "凸分析与共轭",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-07",
+          "number": "A.7",
+          "title": "不动点定理",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-08",
+          "number": "A.8",
+          "title": "隐函数定理",
+          "isAdvanced": false,
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "id": "app-b",
+      "partId": "part-app",
+      "partTitle": "附录 · 数学、编程、复现与路线",
+      "volume": "附录",
+      "numberLabel": "附录 B",
+      "shortLabel": "B",
+      "title": "Python与Julia入门",
+      "fullTitle": "附录 B  Python与Julia入门",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_appendixB.pdf",
+      "hasLabs": false,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "B.1",
+          "title": "环境与依赖管理",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "B.2",
+          "title": "数组与函数",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "B.3",
+          "title": "测试",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-04",
+          "number": "B.4",
+          "title": "两种语言的对照",
+          "isAdvanced": false,
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "id": "app-c",
+      "partId": "part-app",
+      "partTitle": "附录 · 数学、编程、复现与路线",
+      "volume": "附录",
+      "numberLabel": "附录 C",
+      "shortLabel": "C",
+      "title": "复现项目指南",
+      "fullTitle": "附录 C  复现项目指南",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_appendixC.pdf",
+      "hasLabs": false,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "C.1",
+          "title": "数据管理与版本",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "C.2",
+          "title": "许可与第三方代码",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-03",
+          "number": "C.3",
+          "title": "报告规范",
+          "isAdvanced": false,
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "id": "app-d",
+      "partId": "part-app",
+      "partTitle": "附录 · 数学、编程、复现与路线",
+      "volume": "附录",
+      "numberLabel": "附录 D",
+      "shortLabel": "D",
+      "title": "领域阅读路线",
+      "fullTitle": "附录 D  领域阅读路线",
+      "pdfUrl": "https://github.com/fyapeng/senecon-see/releases/download/v3.0.2/StructuralEstimation_appendixD.pdf",
+      "hasLabs": false,
+      "units": [
+        {
+          "id": "overview",
+          "number": "",
+          "title": "导览",
+          "isAdvanced": false,
+          "kind": "overview"
+        },
+        {
+          "id": "sec-01",
+          "number": "D.1",
+          "title": "各领域的章节路线",
+          "isAdvanced": false,
+          "kind": "section"
+        },
+        {
+          "id": "sec-02",
+          "number": "D.2",
+          "title": "不设专章的领域",
+          "isAdvanced": false,
+          "kind": "section"
+        }
+      ]
+    }
+  ],
+  "pathways": [
+    {
+      "id": "all",
+      "label": "全书通览",
+      "summary": "包含上册方法基础、下册三大领域专题与四篇配套附录。",
+      "chapters": [
+        "preface",
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch06",
+        "ch07",
+        "ch08",
+        "ch09",
+        "ch10",
+        "ch11",
+        "ch12",
+        "ch13",
+        "ch14",
+        "ch15",
+        "ch16",
+        "ch17",
+        "ch18",
+        "ch19",
+        "ch20",
+        "ch21",
+        "ch22",
+        "ch23",
+        "ch24",
+        "ch25",
+        "ch26",
+        "ch27",
+        "app-a",
+        "app-b",
+        "app-c",
+        "app-d"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "核心基础（上册）",
+      "summary": "建立识别、估计、计算、推断以及离散与动态选择的统一分析框架。",
+      "chapters": [
+        "preface",
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch06",
+        "ch07",
+        "ch08",
+        "ch09",
+        "ch10",
+        "ch11",
+        "app-a",
+        "app-b",
+        "app-c"
+      ]
+    },
+    {
+      "id": "io",
+      "label": "产业组织方向",
+      "summary": "以上册识别与离散选择为基础，聚焦需求估计、定价合并、进入、拍卖与动态博弈。",
+      "chapters": [
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04",
+        "ch05",
+        "ch07",
+        "ch10",
+        "ch11",
+        "ch12",
+        "ch13",
+        "ch14",
+        "ch15",
+        "ch16",
+        "app-d"
+      ]
+    },
+    {
+      "id": "labor-public",
+      "label": "劳动与公共经济方向",
+      "summary": "覆盖自选择与政策效应、潜在技能、动态决策、劳动市场搜索、人力资本、家庭、财政与医疗。",
+      "chapters": [
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch05",
+        "ch06",
+        "ch07",
+        "ch08",
+        "ch09",
+        "ch10",
+        "ch17",
+        "ch18",
+        "ch19",
+        "ch20",
+        "ch21",
+        "ch22",
+        "ch23",
+        "ch24",
+        "app-d"
+      ]
+    },
+    {
+      "id": "macro-trade",
+      "label": "宏观与贸易方向",
+      "summary": "聚焦动态规划、需求系统与定量均衡、DSGE、异质主体宏观及贸易与空间均衡。",
+      "chapters": [
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04",
+        "ch10",
+        "ch12",
+        "ch19",
+        "ch25",
+        "ch26",
+        "ch27",
+        "app-d"
+      ]
+    }
+  ]
+}
