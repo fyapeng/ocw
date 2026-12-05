@@ -195,6 +195,14 @@ export function App() {
               最优运输理论
             </a>
             <a
+              href="https://med.sencium.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--ocw-muted)] no-underline hover:text-[var(--ocw-ink)]"
+            >
+              诊疗手册
+            </a>
+            <a
               href="https://healthecon.sencium.org/"
               target="_blank"
               rel="noopener noreferrer"
