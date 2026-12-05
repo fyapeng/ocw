@@ -279,26 +279,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      <footer className="bg-[#0B0F14] text-[#EDECE7] border-t border-white/10">
-        <div className="max-w-[1200px] mx-auto px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[#9E9B93]">
-          <div className="flex items-center gap-2.5">
-            <SenciumMark className="h-5 w-5 text-[#EDECE7]" />
-            <span>申椿学堂 · senecon.sencium.org</span>
-          </div>
-          <div className="flex items-center gap-5">
-            <a href="https://sencium.org/" className="hover:text-[#EDECE7] transition-colors">
-              申椿主站
-            </a>
-            <a href="https://healthecon.sencium.org/" className="hover:text-[#EDECE7] transition-colors">
-              健康经济学
-            </a>
-            <a href="https://ume.sencium.org/" className="hover:text-[#EDECE7] transition-colors">
-              理解现代经济学
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

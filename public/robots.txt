@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://senecon.sencium.org/sitemap.xml
