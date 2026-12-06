@@ -23,7 +23,7 @@ export function CatalogPage({ onNavigate }: CatalogPageProps) {
           申椿学堂
         </h1>
         <p className="mt-2 font-display-en text-xl italic text-[var(--ocw-muted)] sm:text-2xl">
-          Sencium Open Courseware
+          Sencium OpenCourseWare
         </p>
         <p className="mt-5 text-[1.05rem] leading-[1.85] text-[var(--ocw-ink-soft)]">
           整理并公开部分经济学课程讲义、读书笔记与配套代码，供日常自学与交流参考。

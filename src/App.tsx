@@ -75,7 +75,7 @@ export function App() {
     } else if (validOverview || validReader) {
       document.title = `${activeCourseTitle} · 申椿学堂`;
     } else {
-      document.title = '申椿学堂 · Sencium Open Courseware';
+      document.title = '申椿学堂 · Sencium OpenCourseWare';
     }
   }, [validReader, validOverview, activeCourseTitle, chapterMeta.title]);
 
@@ -167,7 +167,7 @@ export function App() {
               申椿学堂
             </span>
             <span className="font-display-en text-sm italic text-[var(--ocw-muted)]">
-              Sencium Open Courseware
+              Sencium OpenCourseWare
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-5">

@@ -34,10 +34,10 @@ function injectRoute(html, { title, description, canonical, heading, navLinks, j
 await writeFile(
   'dist/index.html',
   injectRoute(template, {
-    title: '申椿学堂 · Sencium Open Courseware',
+    title: '申椿学堂 · Sencium OpenCourseWare',
     description: '整理并公开部分经济学课程讲义、读书笔记与配套代码，供日常自学与交流参考。',
     canonical: `${ORIGIN}/`,
-    heading: '申椿学堂 · Sencium Open Courseware',
+    heading: '申椿学堂 · Sencium OpenCourseWare',
     navLinks: [
       ['/courses/structural-estimation', '结构估计导论 Introduction to Structural Estimation'],
       ['/courses/optimal-transport', '最优运输理论 Optimal Transport Theory'],
