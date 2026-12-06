@@ -25,7 +25,7 @@ function injectRoute(html, { title, description, canonical, heading, navLinks, j
     );
   }
 
-  const fallback = `<main class="sr-only" aria-hidden="true"><h1>${esc(heading)}</h1><p>${esc(description)}</p><nav>${navLinks
+  const fallback = `<main class="sr-only"><h1>${esc(heading)}</h1><p>${esc(description)}</p><nav>${navLinks
     .map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`)
     .join('')}</nav></main>`;
   return out.replace('<div id="root"></div>', () => `<div id="root">${fallback}</div>`);
@@ -70,7 +70,7 @@ for (const c of courses) {
   await writeFile(
     outPath,
     injectRoute(template, {
-      title: `${c.manifest.title} · 申椿学堂 · Sencium Open Courseware`,
+      title: `${c.manifest.title} · ${c.manifest.subtitle}`,
       description: c.description,
       canonical,
       heading: `${c.manifest.title} (${c.manifest.subtitle})`,

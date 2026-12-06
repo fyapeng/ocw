@@ -71,7 +71,7 @@ export function App() {
 
   useEffect(() => {
     if (validReader && chapterMeta.title) {
-      document.title = `${chapterMeta.title} · ${activeCourseTitle} · 申椿学堂`;
+      document.title = `${chapterMeta.title} · ${activeCourseTitle}`;
     } else if (validOverview || validReader) {
       document.title = `${activeCourseTitle} · 申椿学堂`;
     } else {
